@@ -1,0 +1,122 @@
+---
+layout: ../../layouts/BlogPost.astro
+title: "darktable vs RawTherapee: el mejor programa gratis para editar RAW en 2026"
+date: "2026-12-01"
+desc: "darktable 5.6 vs RawTherapee 5.13: qué trae cada programa gratis para editar RAW en 2026, en qué sistemas corre y cuál te conviene."
+tags: ["Fotografía", "Software gratis", "Edición"]
+slug: "darktable-vs-rawtherapee-programa-gratis-editar-raw-2026"
+---
+
+<p>Si disparas en RAW y no quieres pagar una suscripción, en 2026 hay dos programas libres que de verdad sirven para revelar: <strong>darktable</strong> y <strong>RawTherapee</strong>. Los dos son gratis, de código abierto y corren en Windows, Mac y Linux, pero tienen enfoques distintos. Aquí está lo que trae cada uno en su versión actual, qué cuidar al instalarlo y cuál te conviene según cómo trabajes.</p>
+
+<h2>Qué hace un revelador RAW (y por qué no es lo mismo que un editor de fotos)</h2>
+
+<p>Un archivo RAW no es una foto terminada: es la información del sensor sin procesar. El revelador RAW interpreta esa información (color, exposición, ruido, nitidez) y exporta un JPG, TIFF u otro formato final sin tocar el archivo original. Un editor de píxeles como GIMP o Photoshop trabaja sobre una imagen que ya pasó por el revelado.</p>
+
+<p><strong>Regla práctica:</strong> lo que es de la toma (balance de blancos, exposición, luces y sombras, ruido) se ajusta en el RAW. El retoque pesado, como quitar objetos o montar composiciones, va después en el editor de píxeles.</p>
+
+<h2>Comparación rápida: darktable vs RawTherapee</h2>
+
+<p>Guarda esta tabla. Los datos son de las páginas oficiales de cada proyecto a diciembre de 2026.</p>
+
+<table>
+<thead>
+<tr><th></th><th>darktable</th><th>RawTherapee</th></tr>
+</thead>
+<tbody>
+<tr><td>Versión actual</td><td>5.6.2 (4 de octubre de 2026)</td><td>5.13 (26 de julio de 2026)</td></tr>
+<tr><td>Última versión grande</td><td>5.6.0 (21 de junio de 2026)</td><td>5.13 (la anterior, 5.12, salió el 28 de mayo de 2025)</td></tr>
+<tr><td>Precio</td><td>Gratis, código abierto (GPL 3.0)</td><td>Gratis, código abierto (GPLv3)</td></tr>
+<tr><td>Windows</td><td>Instalador de 64 bits y otro para Windows en ARM</td><td>Windows de 64 bits y Windows ARM64</td></tr>
+<tr><td>Mac</td><td>Solo Apple Silicon (no hay versión oficial para Mac Intel)</td><td>Paquete Universal para macOS</td></tr>
+<tr><td>Linux</td><td>AppImage (x86_64 y ARM), paquetes de la distro, Flatpak</td><td>AppImage (x86_64 y ARM64)</td></tr>
+<tr><td>Funciones de IA</td><td>Sí, opcionales (desde la 5.6)</td><td>No figuran entre las novedades de la 5.13</td></tr>
+<tr><td>Su fuerte</td><td>Flujo completo: organizar, revelar y exportar en un solo programa</td><td>Revelado técnico: varios algoritmos de interpolación de color (<em>demosaicing</em>) y cola de procesamiento por lotes</td></tr>
+</tbody>
+</table>
+
+<h2>darktable 5.6: el más completo, ahora con IA opcional</h2>
+
+<p>darktable se define como una aplicación de flujo de trabajo fotográfico y revelador RAW. Trabaja con dos vistas principales: la mesa de luz (<em>lighttable</em>), donde organizas colecciones, y el cuarto oscuro (<em>darkroom</em>), donde revelas. Si vienes de Lightroom, esa lógica de catálogo más revelado te va a resultar familiar.</p>
+
+<h3>Lo nuevo en la 5.6</h3>
+
+<ul>
+<li><strong>Subsistema de IA opcional.</strong> Viene desactivado por defecto. Los modelos se instalan y se administran desde la pestaña de IA de las preferencias, y todo corre localmente en tu computadora.</li>
+<li><strong>Máscara de objeto con IA.</strong> En el gestor de máscaras del <em>darkroom</em> haces clic sobre un objeto y se genera una máscara precisa. Puedes marcar puntos de primer plano y de fondo para refinarla. Usa los modelos SAM2.1 o SegNext.</li>
+<li><strong>Módulo <em>neural restore</em>.</strong> Hace reducción de ruido sobre el RAW, reducción de ruido general y ampliación de 2x o 4x. La reducción de ruido RAW guarda un DNG; la otra reducción de ruido y la ampliación guardan un TIFF.</li>
+<li><strong>Módulo <em>color harmonizer</em>.</strong> Mueve los tonos hacia una armonía de color (complementaria, complementaria dividida, triádica, tetrádica o una que tú definas). Se puede sincronizar con el vectorscopio.</li>
+<li><strong>Exportación HEIF</strong> a 8, 10 o 12 bits, con compresión con o sin pérdida.</li>
+<li><strong>Forma de onda y vectorscopio a la vez</strong> en un mismo panel. Además, en el selector de color cambias entre punto y área con <code>Ctrl+Click</code>.</li>
+</ul>
+
+<p>La 5.6.1 y la 5.6.2 solo corrigen errores, así que conviene instalar la 5.6.2 directamente.</p>
+
+<h3>Antes de instalarlo</h3>
+
+<ul>
+<li><strong>Mac Intel:</strong> no hay versión oficial. El instalador de la página es para Apple Silicon.</li>
+<li><strong>Mac bloquea la app:</strong> si macOS dice que no puede verificarla, búscala en Aplicaciones y ábrela con clic derecho y <code>Abrir</code>. La página de instalación también da un comando <code>xattr</code> para el Terminal.</li>
+<li><strong>Flatpak en Linux:</strong> según la página oficial, esa versión no incluye las funciones de IA.</li>
+<li><strong>Si vienes de una versión anterior:</strong> copia la biblioteca y la configuración antes de actualizar. Si algo sale mal, puedes volver atrás.</li>
+<li><strong>GPU para la IA:</strong> <em>neural restore</em> funciona mucho más rápido con aceleración por GPU. En una máquina sin tarjeta gráfica dedicada, espera que tarde más.</li>
+</ul>
+
+<p>Descarga: <a href='https://www.darktable.org/install/' rel='noopener' target='_blank'>darktable.org/install</a>.</p>
+
+<h2>RawTherapee 5.13: control fino del revelado</h2>
+
+<p>RawTherapee se presenta como un procesador RAW gratis y multiplataforma. La 5.13 salió el 26 de julio de 2026, más de un año después de la 5.12. En la página oficial hay descargas para Windows de 64 bits, Windows ARM64, macOS y AppImage para Linux (x86_64 y ARM64).</p>
+
+<h3>Lo nuevo en la 5.13</h3>
+
+<ul>
+<li>El perfil de trabajo por defecto ahora es <strong>Rec. 2020</strong>. Ojo: el equipo advierte que eso puede cambiar el resultado de herramientas como Exposure, Channel Mixer o RGB Curves.</li>
+<li>El afilado selectivo ahora incluye <strong>Capture Deconvolution</strong>, tanto para RAW como para otros formatos.</li>
+<li>Mejoras a la herramienta <em>Gamut Compression</em>, vistas previas más nítidas en pantallas HiDPI y mejor rendimiento en ARM.</li>
+</ul>
+
+<p>Un detalle técnico importante: desde la 5.11, RawTherapee puede leer los RAW con LibRaw, y para algunos formatos viejos que LibRaw no soporta usa una versión modificada de dcraw. Los paquetes oficiales incluyen una LibRaw mejorada por el equipo, así que es mejor bajarlo de la página del proyecto que de un repositorio con una versión vieja.</p>
+
+<p>Lo que más destaca de RawTherapee es la calidad técnica. Trae varios algoritmos de interpolación de color, como AMaZE, RCD y LMMSE, además de una cola para procesar por lotes. Es para quien prefiere afinar cada parámetro antes que tener muchas funciones automáticas.</p>
+
+<p>Descarga: <a href='https://rawtherapee.com/' rel='noopener' target='_blank'>rawtherapee.com</a>.</p>
+
+<h2>ART: el derivado de RawTherapee</h2>
+
+<p>ART se separó en 2019 de una versión de desarrollo de RawTherapee (entre la 5.5 y la 5.6). Todavía comparte con RawTherapee los algoritmos principales de interpolación, pero desde entonces cambió bastante: tiene aceleración opcional por GPU con Vulkan para las herramientas más pesadas, un sistema de plugins para formatos de entrada y salida, y facilidad para integrar herramientas externas, incluidas algunas de IA para máscaras y reducción de ruido. La versión actual es la 1.26.11, del 10 de noviembre de 2026.</p>
+
+<p>Descarga: <a href='https://artraweditor.github.io/' rel='noopener' target='_blank'>artraweditor.github.io</a>.</p>
+
+<h2>Cuál elegir según tu caso</h2>
+
+<table>
+<thead>
+<tr><th>Si tú…</th><th>Usa</th></tr>
+</thead>
+<tbody>
+<tr><td>Vienes de Lightroom y quieres organizar y revelar en un mismo programa</td><td>darktable</td></tr>
+<tr><td>Quieres máscaras por objeto, reducción de ruido o ampliación con IA sin pagar</td><td>darktable 5.6 con la IA activada</td></tr>
+<tr><td>Trabajas en una Mac Intel</td><td>RawTherapee, porque su paquete para macOS es Universal y darktable no tiene versión oficial para Intel. Confirma primero que tu versión de macOS sea compatible.</td></tr>
+<tr><td>Quieres exprimir el detalle del RAW y procesar lotes</td><td>RawTherapee</td></tr>
+<tr><td>Te gusta la base de RawTherapee pero quieres aceleración por GPU y herramientas externas</td><td>ART</td></tr>
+<tr><td>Necesitas exportar en HEIF de 10 bits</td><td>darktable 5.6</td></tr>
+</tbody>
+</table>
+
+<p>Nada te impide tener los dos. Son gratis y cada uno revela el mismo RAW de forma un poco distinta. Probar la misma foto en ambos es la manera más rápida de decidir.</p>
+
+<h2>Errores comunes al empezar</h2>
+
+<ol>
+<li><strong>Descargarlo de cualquier sitio.</strong> En los buscadores aparecen páginas y repositorios que no son de los proyectos. Baja los programas solo de darktable.org y rawtherapee.com.</li>
+<li><strong>Esperar que el RAW se vea como el JPG de la cámara.</strong> El estilo de imagen de la cámara se aplica al JPG, no al RAW. Es normal que el RAW abra más plano: ese es tu punto de partida.</li>
+<li><strong>Editar el JPG en vez del RAW.</strong> Si disparas en RAW+JPG, importa el RAW. Con el JPG pierdes casi todo el margen para recuperar luces y sombras.</li>
+<li><strong>Actualizar darktable sin backup.</strong> Antes de pasar a una versión nueva, copia la biblioteca y la configuración. Es un minuto de trabajo que te evita perder el catálogo.</li>
+<li><strong>Buscar la IA en el Flatpak.</strong> La versión Flatpak de darktable no la trae. Si la necesitas, instálalo por otra vía.</li>
+<li><strong>Exportar sin pensar en el destino.</strong> Para redes y web, yo exporto en JPG con perfil sRGB. Si la imagen va a imprenta o a seguir editándose en otro programa, la exporto en TIFF de 16 bits.</li>
+</ol>
+
+<h2>Conclusión</h2>
+
+<p>Para la mayoría de la gente que busca un reemplazo gratis de Lightroom, darktable 5.6 es la opción más completa: catálogo, revelado y, desde este año, IA opcional para máscaras y ruido. RawTherapee 5.13 sigue siendo la mejor opción si quieres control técnico fino, y es la alternativa si trabajas en una Mac Intel, siempre que tu macOS sea compatible. ART es el derivado de RawTherapee para quien quiere aceleración por GPU y herramientas externas. Instala el que te convenga desde su página oficial, revela una foto de prueba y quédate con el que te dé mejores resultados.</p>
