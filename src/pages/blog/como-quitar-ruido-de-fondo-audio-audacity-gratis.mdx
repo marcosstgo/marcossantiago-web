@@ -1,0 +1,135 @@
+---
+layout: ../../layouts/BlogPost.astro
+title: "Cómo quitar el ruido de fondo de un audio con Audacity gratis (2026)"
+date: "2026-12-08"
+desc: "Cómo quitar el ruido de fondo de un audio gratis con Audacity: perfil de ruido, valores de partida (12/6/3), Preview, orden de efectos y errores comunes."
+tags: ["Audio", "Software gratis", "Edición"]
+slug: "como-quitar-ruido-de-fondo-audio-audacity-gratis"
+---
+
+<p>El abanico de techo, el zumbido del aire acondicionado o el siseo del micrófono se cuelan en casi cualquier grabación hecha en casa. Audacity trae un efecto llamado <strong>Noise Reduction</strong> que limpia ese ruido gratis, sin conexión y en Windows, Mac y Linux. Si lo usas con cabeza funciona muy bien, pero si le subes todo al máximo la voz queda sonando a agua y metal. Aquí va el proceso completo, con los valores para empezar y los errores que dañan la voz.</p>
+
+<h2>Antes de empezar: qué ruido se puede quitar y cuál no</h2>
+
+<p>El efecto aprende cómo suena tu ruido a partir de una muestra y después lo reduce en la grabación. Por eso funciona mejor con ruido <em>estacionario</em>, o sea, que se mantiene más o menos igual de principio a fin. Si el ruido cambia todo el tiempo, no hay un patrón fijo que quitar.</p>
+
+<table>
+<thead>
+<tr><th>Tipo de ruido</th><th>¿Noise Reduction sirve?</th><th>Nota</th></tr>
+</thead>
+<tbody>
+<tr><td>Siseo del micrófono o de la interfaz (hiss)</td><td>Sí</td><td>El caso más típico</td></tr>
+<tr><td>Abanico, aire acondicionado, ventilación de la computadora</td><td>Sí</td><td>Mientras el ruido se mantenga constante</td></tr>
+<tr><td>Zumbido eléctrico (hum de 60 Hz) y buzzing de luces fluorescentes</td><td>Sí</td><td>Lo causan loops de tierra o cables mal blindados</td></tr>
+<tr><td>Siseo de cassette o cinta al digitalizar</td><td>Sí</td><td>Toma el perfil en un tramo de cinta sin audio</td></tr>
+<tr><td>Clics y pops sueltos</td><td>No</td><td>No es ruido constante, así que no hay patrón que aprender</td></tr>
+<tr><td>Tráfico, gente hablando, música de fondo</td><td>No</td><td>Otras herramientas y técnicas suelen dar mejor resultado</td></tr>
+</tbody>
+</table>
+
+<p>Nota rápida: en Puerto Rico la corriente eléctrica es de 60 Hz, así que el zumbido por un mal cable o un loop de tierra suele estar en esa frecuencia.</p>
+
+<h2>1. Busca un pedazo donde solo haya ruido</h2>
+
+<p>Abre tu audio en Audacity y busca un tramo donde no hable nadie y no suene nada intencional: el silencio antes de empezar a hablar o una pausa entre frases. De esa muestra es que Audacity va a aprender.</p>
+
+<ol>
+<li>Haz clic y arrastra sobre la forma de onda para seleccionar el tramo de solo ruido.</li>
+<li>Usa por lo menos medio segundo. La página oficial de Audacity recomienda 0.5 segundos como mínimo.</li>
+<li>Asegúrate de que no se cuele una respiración, un «ehh» ni el principio de una palabra.</li>
+</ol>
+
+<p>Regla práctica: cuando grabes, deja 3 a 5 segundos de silencio al principio, sin hablar ni moverte. Después usas ese silencio como muestra de ruido.</p>
+
+<h2>2. Captura el perfil de ruido</h2>
+
+<p>Con el tramo de ruido seleccionado, abre el efecto. La página oficial lo indica como <code>Effect &gt; Noise Reduction</code>. Según la versión, puede aparecer dentro de un submenú de efectos de reducción y reparación de ruido. Si tienes la interfaz en español, los nombres salen traducidos.</p>
+
+<ol>
+<li>Abre <code>Noise Reduction</code>.</li>
+<li>Haz clic en <strong>Get Noise Profile</strong>.</li>
+<li>Audacity analiza las características del ruido y las guarda para el próximo paso. Todavía no ha cambiado nada en tu audio.</li>
+</ol>
+
+<h2>3. Selecciona el audio que vas a limpiar</h2>
+
+<p>Ahora selecciona todo lo que quieres limpiar. Para la pista completa usa <code>Ctrl + A</code> en Windows o <code>⌘ + A</code> en Mac. Si el ruido cambia de una parte a otra (por ejemplo, prendieron el aire a mitad de la grabación), trabaja por secciones: capturas el perfil del primer ruido y limpias esa parte, y después repites con el segundo ruido en la otra.</p>
+
+<h2>4. Ajusta los tres controles</h2>
+
+<p>Vuelve a abrir <code>Noise Reduction</code> con el audio seleccionado. Esta vez no toques Get Noise Profile, sino los tres controles. Esta tabla resume lo que hace cada uno según la página oficial de Audacity:</p>
+
+<table>
+<thead>
+<tr><th>Control</th><th>Qué hace</th><th>Punto de partida sugerido por Audacity</th></tr>
+</thead>
+<tbody>
+<tr><td>Noise Reduction (dB)</td><td>Cuánto baja el volumen del ruido identificado</td><td>12 dB (rango que funciona en la mayoría de las grabaciones: 6 a 24 dB)</td></tr>
+<tr><td>Sensitivity</td><td>Qué tan agresivo es Audacity al decidir qué partes de la señal son ruido</td><td>6</td></tr>
+<tr><td>Frequency Smoothing (bands)</td><td>Suaviza la transición entre las bandas de frecuencia que se reducen y las que no se tocan</td><td>3</td></tr>
+</tbody>
+</table>
+
+<p>Cómo moverlos:</p>
+
+<ul>
+<li><strong>Noise Reduction:</strong> empieza bajo y sube hasta que el ruido deje de molestar. Mientras más alto, más ruido se va, pero también aparecen artefactos que hacen sonar la voz «aguada».</li>
+<li><strong>Sensitivity:</strong> con valores altos, más partes del audio se tratan como ruido. Si la voz o los instrumentos suenan apagados, como bajo una frisa, bájalo.</li>
+<li><strong>Frequency Smoothing:</strong> subirlo reduce el <em>musical noise</em>, esos artefactos metálicos o de lata que aparecen cuando la reducción es agresiva.</li>
+</ul>
+
+<p>Guarda esta página: <strong>12 / 6 / 3</strong> es la combinación que la propia Audacity sugiere para empezar. De ahí ajustas a oído.</p>
+
+<h2>5. Escucha con Preview antes de aplicar</h2>
+
+<p>Mucha gente se salta este paso, y es de los que más ayudan. En la ventana del efecto, el botón <strong>Preview</strong> te deja escuchar el resultado antes de aplicarlo.</p>
+
+<ol>
+<li>Dale a <strong>Preview</strong> y escucha sobre todo las pausas y las terminaciones de las palabras.</li>
+<li>Si la voz suena aguada o distorsionada, baja Noise Reduction o Sensitivity y vuelve a escuchar.</li>
+<li>Cuando te guste lo que oyes, haz clic en <strong>OK</strong> para aplicar el efecto.</li>
+</ol>
+
+<h2>6. Revisa el resultado con audífonos</h2>
+
+<p>Escucha la pista completa con audífonos, no con las bocinas de la laptop. Fíjate sobre todo en las pausas, que es donde más se notan los problemas. Si escuchas tonos cortos y al azar, metálicos o como de lata, eso es el <em>musical noise</em>. Deshaz el efecto y prueba con menos reducción o con más Frequency Smoothing.</p>
+
+<p>La misma Audacity lo aclara: la reducción de ruido mejora una grabación, pero no sustituye grabar en buenas condiciones. Mientras más alto esté el ruido comparado con la voz, menos limpio va a quedar el resultado.</p>
+
+<h2>El orden de los efectos</h2>
+
+<p>Regla práctica: limpia el ruido antes de comprimir. Yo dejo la reducción de ruido para el principio de la cadena y el compresor y los demás efectos para después.</p>
+
+<p>La razón es sencilla: el compresor sube el nivel de las partes bajitas, incluido el ruido de las pausas. Si comprimes primero, el ruido queda más alto y más difícil de limpiar.</p>
+
+<h2>Errores comunes</h2>
+
+<ul>
+<li><strong>Tomar el perfil con voz adentro.</strong> Audacity aprende la voz como si fuera ruido y después se la come.</li>
+<li><strong>Subir Noise Reduction muy por encima del rango de 6 a 24 dB «para que quede bien limpio».</strong> El resultado suena aguado, a robot debajo del agua.</li>
+<li><strong>Saltarse el Preview.</strong> Aplicar a ciegas y descubrir los artefactos cuando ya exportaste te hace perder tiempo.</li>
+<li><strong>Esperar que quite tráfico o música.</strong> Ese ruido cambia todo el tiempo y el efecto no está hecho para eso.</li>
+<li><strong>Confiar en el efecto en vez de grabar bien.</strong> Ninguna limpieza sustituye apagar el abanico y acercarte al micrófono.</li>
+</ul>
+
+<h2>Cuando Noise Reduction no es suficiente</h2>
+
+<p>La página oficial de Audacity menciona estas alternativas:</p>
+
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Para qué sirve</th></tr>
+</thead>
+<tbody>
+<tr><td>Noise Gate (<code>Effect &gt; Gate</code>)</td><td>Silencia lo que esté por debajo de un volumen que tú defines. Sirve para limpiar las pausas entre frases.</td></tr>
+<tr><td>Filter Curve EQ</td><td>Recorta el rango de frecuencias donde más se nota el ruido sin tocar el resto del audio.</td></tr>
+<tr><td>Vista Spectrogram (edición espectral)</td><td>Te deja ver el ruido por frecuencia y quitarlo con precisión. Para activarla, haz clic derecho en el encabezado de la pista y elige Spectrogram.</td></tr>
+<tr><td>Plugins de MuseHub</td><td>Plugins adicionales de reducción de ruido y restauración de audio que se integran con Audacity.</td></tr>
+</tbody>
+</table>
+
+<p>Regla práctica: para voz hablada, yo pruebo primero Noise Reduction con valores moderados y, si las pausas todavía tienen algo de fondo, termino con un Noise Gate suave. Es mejor dejar un poquito de ruido natural que una voz con artefactos.</p>
+
+<h2>Conclusión</h2>
+
+<p>Quitar el ruido de fondo en Audacity se resume en tres cosas: un perfil limpio de por lo menos medio segundo, valores moderados (12 / 6 / 3 para empezar) y escuchar con Preview antes de aplicar. Limpia antes de comprimir, revisa con audífonos y acepta que el efecto mejora una grabación, pero no la rescata de todo. Los valores y recomendaciones vienen de la <a href="https://www.audacityteam.org/features/noise-reduction/" rel="noopener" target="_blank">página oficial de Noise Reduction de Audacity</a>, por si quieres repasar cada control.</p>
