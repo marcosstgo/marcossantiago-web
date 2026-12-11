@@ -1,0 +1,121 @@
+---
+layout: ../../layouts/BlogPost.astro
+title: "Cómo hacer cámara lenta en DaVinci Resolve gratis: Optical Flow y rampas de velocidad (2026)"
+date: "2026-12-11"
+desc: "Cómo hacer cámara lenta en DaVinci Resolve 21.1 gratis: velocidad fija, rampas con Retime Controls, Optical Flow y qué fps grabar para que se vea fluida."
+tags: ["Video", "DaVinci Resolve", "Edición"]
+slug: "camara-lenta-davinci-resolve-optical-flow-rampas-velocidad"
+---
+
+<p>La cámara lenta en DaVinci Resolve tiene dos partes: cambiar la velocidad del clip y decidir cómo Resolve rellena los cuadros que faltan. La primera parte es fácil. La segunda es la que separa una cámara lenta fluida de una que se ve brincona o «derretida». Todo lo que vas a ver abajo se puede hacer en la versión gratis, y te marco claramente la única pieza que es exclusiva de Studio.</p>
+
+<h2>Antes de empezar: la cámara lenta se decide al grabar</h2>
+
+<p>Resolve puede inventar cuadros intermedios, pero nada sustituye grabar a más cuadros por segundo de los que tiene tu línea de tiempo. Si grabas a 60 fps y editas en una línea de tiempo de 24 fps, tienes cuadros reales de sobra para bajar la velocidad sin que el programa tenga que inventar nada.</p>
+
+<p><strong>Regla práctica:</strong> divide los fps de la línea de tiempo entre los fps de grabación. Ese porcentaje es la cámara lenta «limpia», donde cada cuadro que ves es un cuadro que grabó la cámara. Guarda esta tabla:</p>
+
+<table>
+<thead>
+<tr><th>Grabaste a</th><th>Línea de tiempo</th><th>Velocidad limpia</th><th>Resultado</th></tr>
+</thead>
+<tbody>
+<tr><td>60 fps</td><td>24 fps</td><td>40%</td><td>2.5 veces más lento</td></tr>
+<tr><td>60 fps</td><td>30 fps</td><td>50%</td><td>2 veces más lento</td></tr>
+<tr><td>50 fps</td><td>25 fps</td><td>50%</td><td>2 veces más lento</td></tr>
+<tr><td>120 fps</td><td>24 fps</td><td>20%</td><td>5 veces más lento</td></tr>
+<tr><td>120 fps</td><td>30 fps</td><td>25%</td><td>4 veces más lento</td></tr>
+<tr><td>24 o 30 fps</td><td>igual</td><td>100%</td><td>Sin margen: cualquier cámara lenta requiere cuadros inventados</td></tr>
+</tbody>
+</table>
+
+<p>La versión actual es DaVinci Resolve 21.1. Blackmagic Design la anunció el 8 de septiembre de 2026 como descarga gratuita desde su sitio. Aquí está el <a href="https://www.blackmagicdesign.com/media/partial/release/20260908-03" rel="noopener" target="_blank">anuncio oficial de DaVinci Resolve 21.1</a>. Los pasos de abajo son en la página <strong>Edit</strong>.</p>
+
+<h2>1. Cámara lenta a velocidad fija con Change Clip Speed</h2>
+
+<p>Este es el método rápido cuando quieres que todo el clip vaya más lento, por ejemplo un plano de recurso a 40%.</p>
+
+<ol>
+<li>Selecciona el clip en la línea de tiempo.</li>
+<li>Haz clic derecho y escoge <code>Change Clip Speed</code>, o presiona <code>R</code>.</li>
+<li>En la ventana que abre, escribe el porcentaje. Usa el de la tabla de arriba si grabaste a más fps.</li>
+<li>Marca <code>Ripple Sequence</code> si quieres que los clips que siguen se muevan para acomodar el nuevo largo.</li>
+<li>Confirma y reproduce.</li>
+</ol>
+
+<p>Un detalle útil: con un cambio de velocidad constante, el audio pegado al clip también cambia de tiempo. La casilla <code>Pitch Correction</code> de esa misma ventana lo mantiene más cerca de su tono original, aunque con cambios grandes se nota procesado. Con las rampas el audio funciona distinto, como verás en el próximo paso.</p>
+
+<h2>2. Rampa de velocidad con Retime Controls</h2>
+
+<p>La rampa es el efecto que más se busca: el clip corre normal, frena a cámara lenta en el momento clave y vuelve a acelerar. Para eso necesitas puntos de velocidad dentro del mismo clip.</p>
+
+<ol>
+<li>Selecciona el clip y abre <code>Clip &gt; Retime Controls</code>, o presiona <code>Ctrl+R</code> en Windows o <code>Cmd+R</code> en Mac. Aparece una barra de control de tiempo encima del clip, con un menú de velocidad abajo al centro.</li>
+<li>Pon el cabezal de reproducción donde quieres que empiece la cámara lenta.</li>
+<li>Abre el menú de velocidad (la flechita junto al porcentaje) y escoge <code>Add Speed Point</code>.</li>
+<li>Mueve el cabezal a donde quieres que termine la cámara lenta y añade otro punto.</li>
+<li>Abre el menú de velocidad del segmento del medio y, bajo <code>Change Speed</code>, escoge el porcentaje que quieres, por ejemplo 40%.</li>
+</ol>
+
+<p>Resolve suaviza solo el paso de una velocidad a otra. Si prefieres algo prehecho, el mismo menú trae un submenú <code>Speed Ramp</code> con dos opciones que crean cinco segmentos, de 10% hasta 90%. Ojo: reemplazan cualquier efecto de velocidad que ya tenga el clip. Ese menú también tiene <code>Freeze Frame</code> para congelar un tramo, <code>Reverse Segment</code> para invertirlo y <code>Rewind</code>.</p>
+
+<p><strong>Ojo con el audio:</strong> la parte general del manual de Resolve 21.1 dice que el audio bajo un efecto de velocidad variable queda silenciado. Sin embargo, otra sección del mismo manual documenta reproducción con velocidad variable, con o sin corrección de tono. Regla práctica: no cuentes con el audio original de una rampa y trabaja la música y el sonido aparte, en otra pista.</p>
+
+<h2>3. Suaviza la rampa con la curva de velocidad</h2>
+
+<p>Los puntos de velocidad te dan la estructura. La curva te da la sensación: que el frenazo sea suave o seco.</p>
+
+<ol>
+<li>Selecciona el clip en la línea de tiempo.</li>
+<li>Abre la pestaña <code>Keyframes</code>, en la parte de arriba de la interfaz, y haz clic en el icono de curvas.</li>
+<li>En la lista de parámetros, escoge <code>Retime Speed</code> para ver la velocidad como gráfica. La otra opción, <code>Retime Frame</code>, muestra qué cuadro del original se ve en cada momento.</li>
+<li>Los puntos de la curva son los mismos puntos de velocidad del paso anterior.</li>
+<li>Usa los manejadores Bézier para que la velocidad entre y salga de forma gradual en vez de cambiar de golpe.</li>
+</ol>
+
+<p>Nota rápida: si un tutorial viejo te dice que hagas clic derecho y escojas <code>Retime Curve</code>, está describiendo el método anterior. En Resolve 21.1 la curva se abre desde la pestaña Keyframes.</p>
+
+<h2>4. Escoge el Retime Process: aquí está la fluidez</h2>
+
+<p>Si bajas un clip de 24 o 30 fps a 50%, Resolve tiene que mostrar cada cuadro dos veces o inventar los intermedios. Eso lo controla el <strong>Retime Process</strong>, que está en el <code>Inspector</code>, sección <code>Retime and Scaling</code>.</p>
+
+<table>
+<thead>
+<tr><th>Opción</th><th>Qué hace</th><th>Cuándo usarla</th><th>Versión</th></tr>
+</thead>
+<tbody>
+<tr><td>Nearest</td><td>Repite cuadros en cámara lenta y elimina cuadros en cámara rápida</td><td>Clips grabados a más fps usando la velocidad limpia, o cuando quieres un efecto a saltitos a propósito</td><td>Gratis</td></tr>
+<tr><td>Frame Blend</td><td>Mezcla cuadros vecinos</td><td>Cámaras lentas leves, donde un poco de transparencia no molesta</td><td>Gratis</td></tr>
+<tr><td>Optical Flow</td><td>Genera cuadros intermedios nuevos a partir de los originales</td><td>Cámara lenta más allá de la velocidad limpia, o clips de 24/30 fps que quieres frenar</td><td>Gratis</td></tr>
+<tr><td>Speed Warp</td><td>Modo de Motion Estimation más avanzado para el Optical Flow</td><td>Planos difíciles: movimiento complejo, manos, pelo, bordes</td><td>Solo Studio</td></tr>
+</tbody>
+</table>
+
+<p>Speed Warp no es un Retime Process aparte, sino un modo de <code>Motion Estimation</code> que solo trae DaVinci Resolve Studio. Aun así, no arregla todos los planos. En la versión gratis, la herramienta es Optical Flow.</p>
+
+<p>Regla práctica: si usaste la velocidad limpia de la tabla (por ejemplo 60 fps a 40%), no necesitas Optical Flow; deja <code>Nearest</code>. Si te pasaste de esa velocidad o el clip original es de 24/30 fps, compara <code>Frame Blend</code> con <code>Optical Flow</code> en el plano real y revisa el resultado cuadro a cuadro en las zonas con más movimiento.</p>
+
+<h2>5. Revisa antes de exportar</h2>
+
+<p>Optical Flow le pide más a la computadora, y la reproducción en tiempo real puede trabarse en máquinas modestas. El Render Cache te ayuda a verlo fluido mientras editas, pero no juzgues el efecto solo por el visor: exporta un pedazo corto y revísalo en el archivo final.</p>
+
+<ul>
+<li>Mira los bordes de lo que se mueve: brazos, piernas, ruedas, pelo. Ahí aparecen las deformaciones.</li>
+<li>Revisa los objetos que pasan por delante de otros. Es el caso más difícil para cualquier interpolación.</li>
+<li>Si un tramo se ve deforme, baja menos la velocidad, prueba Frame Blend o corta antes de la parte problemática. Muchas veces es más rápido que pelear con el plano.</li>
+</ul>
+
+<h2>Errores comunes con la cámara lenta en Resolve</h2>
+
+<ul>
+<li><strong>Grabar a 24 o 30 fps y esperar milagros.</strong> Optical Flow ayuda, pero rinde mejor con poco movimiento. En acción rápida se notan los cuadros inventados.</li>
+<li><strong>Dejar el clip de 60 fps a 100% en una línea de tiempo de 24.</strong> Se reproduce a velocidad normal; la cámara lenta no es automática, tienes que bajar la velocidad tú.</li>
+<li><strong>Usar una velocidad que no cuadra.</strong> Un clip de 60 fps a 50% en línea de tiempo de 24 ya no es velocidad limpia: Resolve tiene que eliminar cuadros. Usa la división de la tabla.</li>
+<li><strong>Buscar Speed Warp en la versión gratis.</strong> No está. La alternativa gratis es Optical Flow.</li>
+<li><strong>Contar con el audio original en una rampa.</strong> Con velocidad variable, ese audio normalmente queda silenciado o no sirve. Pon el audio en otra pista.</li>
+<li><strong>Grabar con el obturador muy rápido sin querer.</strong> A 60 o 120 fps el obturador suele subir, y el movimiento se ve más «cortado». Para cámara lenta que se sienta natural, ajusta el obturador según los fps a los que grabas.</li>
+</ul>
+
+<h2>Conclusión</h2>
+
+<p>Para cámara lenta en DaVinci Resolve gratis: graba a más fps que tu línea de tiempo y baja la velocidad al porcentaje limpio con <code>R</code>. Para rampas, usa <code>Ctrl+R</code> o <code>Cmd+R</code> y afina con la curva Retime Speed desde la pestaña Keyframes. Optical Flow te rescata los planos que no grabaste a alta velocidad, y Speed Warp es lo único de este proceso que necesita Studio. Si dominas la tabla de velocidades limpias, la mayoría de tus cámaras lentas van a salir bien sin depender de la interpolación.</p>
