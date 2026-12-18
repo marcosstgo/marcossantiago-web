@@ -1,0 +1,142 @@
+---
+layout: ../../layouts/BlogPost.astro
+title: "Cómo comprimir un video sin perder calidad con HandBrake gratis (2026)"
+date: "2026-12-18"
+desc: "Cómo comprimir un video sin perder calidad visible con HandBrake 1.11.2 gratis: valores RF recomendados, presets, vista previa y errores comunes."
+tags: ["Video", "Software gratis", "Edición"]
+slug: "como-comprimir-video-sin-perder-calidad-handbrake"
+---
+
+<p>Un video de 2 minutos grabado en el celular puede pesar más de lo que WhatsApp, el correo o tu nube aguantan. La solución gratis y seria es HandBrake, un transcodificador de código abierto que lleva años siendo la herramienta de cabecera para esto. Seamos honestos con el título: toda compresión bota información. Lo que buscamos es que <strong>la pérdida no se note</strong> y el archivo quede mucho más liviano. Abajo tienes el método, los valores exactos que recomienda la documentación oficial y los errores que más gente comete.</p>
+
+<h2>Antes de empezar: qué hace HandBrake y qué no hace</h2>
+
+<p>HandBrake toma un video y lo vuelve a codificar con otros ajustes: otro códec, otra calidad, otra resolución. No es un editor; no corta escenas con precisión ni pone títulos. Si tu video necesita edición, edítalo primero y exporta, y después usa HandBrake para dejarlo del tamaño que necesitas.</p>
+
+<p>Según la página oficial de descargas, la versión actual es la <strong>1.11.2</strong>, publicada el 7 de junio de 2026 según las <a href="https://handbrake.fr/news.php" rel="noopener" target="_blank">noticias del proyecto</a>. Es <strong>gratis y no requiere cuenta</strong>. Funciona en Windows 10 o más reciente (hay instalador para procesadores Intel/AMD x64 y para Qualcomm ARM64, además de una versión portable en ZIP), en macOS 10.13 o más reciente y en Linux vía Flatpak.</p>
+
+<h2>1. Descarga HandBrake solo de una fuente oficial</h2>
+
+<p>Esto es más importante de lo que parece: hay mucho sitio de descargas que empaqueta programas gratis con instaladores llenos de basura. El equipo de HandBrake indica tres fuentes oficiales y nada más:</p>
+
+<ul>
+<li>El sitio oficial: <a href="https://handbrake.fr/downloads.php" rel="noopener" target="_blank">handbrake.fr/downloads.php</a></li>
+<li>El proyecto de HandBrake en GitHub</li>
+<li>Flathub (para Linux)</li>
+</ul>
+
+<p>En la misma página de descargas tienes checksums y firmas OpenPGP por si quieres verificar que el archivo no fue alterado. Si alguien te pide pagar o crear una cuenta para bajar HandBrake, no es el oficial.</p>
+
+<h2>2. Abre tu video en HandBrake</h2>
+
+<ol>
+<li>Abre HandBrake.</li>
+<li>Arrastra tu video a la ventana del programa o usa la opción para abrir un archivo de origen.</li>
+<li>Espera a que termine de escanear el archivo. HandBrake lee la resolución, la duración y las pistas de audio y subtítulos.</li>
+</ol>
+
+<p>Nota rápida: la interfaz puede salirte traducida a tu idioma gracias a los traductores voluntarios del proyecto. Los nombres de algunos menús pueden variar según el idioma, así que en esta guía te menciono la función y no siempre el texto exacto del botón.</p>
+
+<h2>3. Escoge un preset como punto de partida</h2>
+
+<p>Los <code>Presets</code> son configuraciones listas que vienen con el programa. La documentación oficial explica que el ajuste por defecto y la mayoría de los presets oficiales ya usan <strong>calidad constante</strong>, que es justo lo que quieres para comprimir sin que el video se vea peor en unas partes que en otras.</p>
+
+<p>Regla práctica: escoge un preset que tenga la <strong>misma resolución o menor</strong> que tu video original y el mismo cuadro por segundo o similar. Nunca escojas uno de resolución más alta pensando que eso mejora la calidad: un video de 1080p subido a 4K pesa más y no gana ni un pixel de detalle real.</p>
+
+<h2>4. Ajusta la calidad constante (RF)</h2>
+
+<p>Aquí está el corazón de todo. Ve a la pestaña <code>Video</code> y busca el control de calidad. Con los codificadores x264 (H.264), x265 (H.265/HEVC) y SVT-AV1 la escala se llama RF (Constant Rate Factor), y funciona al revés de lo que uno espera: <strong>un número RF más bajo da más calidad y un archivo más pesado</strong>; un número más alto da menos calidad y un archivo más liviano.</p>
+
+<p>Guarda esta tabla. Son los rangos que recomienda la documentación oficial de HandBrake:</p>
+
+<table>
+<thead>
+<tr><th>Resolución</th><th>x264 / x265</th><th>SVT-AV1</th></tr>
+</thead>
+<tbody>
+<tr><td>480p / 576p (SD)</td><td>RF 18–22</td><td>RF 22–32</td></tr>
+<tr><td>720p (HD)</td><td>RF 19–23</td><td>RF 25–35</td></tr>
+<tr><td>1080p (Full HD)</td><td>RF 20–24</td><td>RF 25–35</td></tr>
+<tr><td>2160p (4K UHD)</td><td>RF 22–28</td><td>RF 25–40</td></tr>
+</tbody>
+</table>
+
+<p>¿Por qué el 4K aguanta un RF más alto que el SD? Porque tiene mucha más información. Cualquier pérdida es un porcentaje menor del total y se nota menos. Por eso un video 4K puede bajar bastante de peso y seguir viéndose limpio, mientras que un video viejo en SD se daña rápido si lo aprietas mucho.</p>
+
+<h3>Cómo moverte dentro del rango</h3>
+
+<ul>
+<li><strong>Quieres el archivo más pequeño posible:</strong> ve hacia el número alto del rango.</li>
+<li><strong>Es material para archivar o para verlo en pantalla grande:</strong> ve hacia el número bajo.</li>
+<li><strong>Animación (caricaturas, anime):</strong> la documentación sugiere subir la calidad unos pasos.</li>
+</ul>
+
+<p>La recomendación oficial es hacer ajustes pequeños: con subir o bajar unos pocos pasos ya se nota la diferencia. Y ojo con irte por encima de la calidad recomendada: puedes terminar con <em>archivos extremadamente grandes</em> que algunos dispositivos ni reproducen.</p>
+
+<h3>Si usas otro codificador</h3>
+
+<p>En otros codificadores, como Apple VideoToolbox, la escala se invierte: ahí un número más alto es más calidad. La buena noticia es que el control siempre se comporta igual visualmente: <strong>hacia la derecha sube la calidad, hacia la izquierda baja</strong>, sin importar el codificador. Para los codificadores que no están en la tabla, la documentación recomienda empezar en el medio de la escala y ajustar poco a poco.</p>
+
+<h2>5. Prueba con la vista previa antes de comprimir todo</h2>
+
+<p>No comprimas un video de 40 minutos para descubrir al final que se ve mal. HandBrake tiene una función de <code>Preview</code> que codifica un clip corto con tus ajustes para que lo veas antes. Escoge una parte difícil del video: movimiento rápido, agua, follaje, confeti, cielos con degradados. Ahí es donde la compresión se delata primero.</p>
+
+<p>Regla práctica: si en el clip de prueba ves bloques en las sombras o bandas en el cielo, baja el RF uno o dos pasos y prueba otra vez. Si se ve idéntico al original, puedes intentar subirlo un paso para ahorrar más espacio.</p>
+
+<h2>6. Escoge dónde guardar y comprime</h2>
+
+<ol>
+<li>Escoge la carpeta de destino y ponle un nombre distinto al archivo nuevo para no confundirlo con el original.</li>
+<li>Inicia la codificación.</li>
+<li>Cuando termine, compara el peso de los dos archivos y mira el nuevo completo, o al menos las partes difíciles.</li>
+</ol>
+
+<p>Si tienes varios videos, puedes ponerlos en la cola y dejar que HandBrake los procese uno detrás del otro mientras haces otra cosa.</p>
+
+<h2>Errores comunes al comprimir video</h2>
+
+<h3>Comparar RF entre codificadores distintos</h3>
+
+<p>La documentación es clara: un RF 25 en x264 no equivale a un RF 25 en x265 ni a un RF 25 en SVT-AV1. Cada codificador tiene su propia escala. Si cambias de códec, vuelve a probar con la vista previa en vez de copiar el número.</p>
+
+<h3>Comprimir una y otra vez un archivo que ya viene comprimido</h3>
+
+<p>Cada vez que vuelves a codificar se pierde algo. Si el video ya lo bajaste de redes o ya pasó por WhatsApp, comprimirlo otra vez lo va a degradar más. Siempre que puedas, trabaja desde el archivo original o desde la exportación de máxima calidad de tu editor.</p>
+
+<h3>Subir la resolución pensando que mejora la calidad</h3>
+
+<p>Escalar un video de 720p a 1080p no le añade detalle. Solo lo hace más pesado. Mantén la resolución original o bájala si el destino es un celular.</p>
+
+<h3>Juzgar la calidad en la pantalla equivocada</h3>
+
+<p>Los defectos se notan más en pantallas grandes y de cerca, sobre todo en videos de menos de 720p que el televisor estira para llenar la pantalla. Si el video es para verse en un TV de 50 pulgadas o más, sube un poco la calidad. Si es para celulares, puedes ser más agresivo.</p>
+
+<h3>Bajar HandBrake de cualquier sitio</h3>
+
+<p>Ya lo dijimos, pero vale repetirlo: solo handbrake.fr, el GitHub del proyecto o Flathub.</p>
+
+<h3>Actualizar con trabajos pendientes</h3>
+
+<p>El equipo de HandBrake advierte en sus anuncios de versión que antes de actualizar te asegures de que no haya codificaciones pendientes en la cola. También recomiendan apuntar los presets personalizados que hayas creado, porque podrían no ser compatibles con versiones nuevas.</p>
+
+<h2>Qué códec escoger: criterio rápido</h2>
+
+<p>Sin entrar en tecnicismos, este es el criterio de oficio que uso para decidir:</p>
+
+<table>
+<thead>
+<tr><th>Si tu prioridad es…</th><th>Escoge</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td>Que abra en cualquier equipo</td><td>H.264 (x264)</td><td>Es el formato más viejo y con más soporte de los tres</td></tr>
+<tr><td>Archivos más pequeños con buena calidad</td><td>H.265 (x265)</td><td>Comprime más, pero algunos equipos viejos no lo reproducen</td></tr>
+<tr><td>Lo más moderno</td><td>AV1 (SVT-AV1)</td><td>Muy eficiente; confirma primero que tu dispositivo o plataforma lo reproduce</td></tr>
+<tr><td>Velocidad</td><td>Codificador por hardware</td><td>Más rápido, pero su escala de calidad puede funcionar distinto; prueba con la vista previa</td></tr>
+</tbody>
+</table>
+
+<p>Si no sabes a dónde va a parar el video, H.264 es la opción segura. Si es para archivar en tu disco y lo vas a ver en tus propios equipos, vale la pena probar H.265 o AV1 con la vista previa.</p>
+
+<h2>Conclusión</h2>
+
+<p>Comprimir sin pérdida visible no tiene misterio: descarga HandBrake de la fuente oficial, parte de un preset con la misma resolución o menor que tu original, usa calidad constante con el RF dentro del rango recomendado y prueba con la vista previa antes de procesar el video completo. Guarda la tabla de valores RF y ajusta de a poquito. Con eso tus videos pesan mucho menos y siguen viéndose como tú los grabaste.</p>
