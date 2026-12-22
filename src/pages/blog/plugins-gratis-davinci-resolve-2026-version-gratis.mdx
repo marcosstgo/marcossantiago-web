@@ -1,0 +1,115 @@
+---
+layout: ../../layouts/BlogPost.astro
+title: "Plugins gratis para DaVinci Resolve en 2026: cuáles funcionan en la versión gratis"
+date: "2026-12-22"
+desc: "Plugins gratis para DaVinci Resolve en 2026: cuáles funcionan en la versión gratis, cuáles piden Studio y cuáles son freemium. Con tabla para comparar."
+tags: ["DaVinci Resolve", "Plugins", "Software gratis"]
+slug: "plugins-gratis-davinci-resolve-2026-version-gratis"
+---
+
+<p>Si buscas «plugins gratis para DaVinci Resolve», te salen listas largas que mezclan de todo. El problema es que un plugin gratis no siempre funciona en DaVinci Resolve gratis: algunos no cuestan nada pero piden la versión Studio, y otros son freemium y guardan lo mejor detrás de un pago. Aquí los separo por eso mismo, que es lo que de verdad importa antes de descargar.</p>
+
+<h2>Antes de instalar: qué edición de Resolve tienes</h2>
+
+<p>DaVinci Resolve viene en dos ediciones: la gratis y la paga, DaVinci Resolve Studio. Hay plugins y funciones que dependen de cosas que solo trae Studio, así que lo primero es tener claro cuál de las dos usas.</p>
+
+<p><strong>Regla práctica:</strong> antes de bajar cualquier plugin, busca en su página frases como «Studio only» o «requires DaVinci Resolve Studio». Si aparecen y tú usas la versión gratis, no pierdas tiempo instalándolo.</p>
+
+<h2>Tabla rápida: plugins gratis y compatibilidad</h2>
+
+<p>Guarda esta tabla. La última columna es la que te ahorra dolores de cabeza.</p>
+
+<table>
+<thead>
+<tr><th>Plugin</th><th>Para qué sirve</th><th>Precio</th><th>¿Funciona en Resolve gratis?</th></tr>
+</thead>
+<tbody>
+<tr><td>Reactor</td><td>Gestor de herramientas para Fusion</td><td>Gratis</td><td>Sí</td></tr>
+<tr><td>Gyroflow OpenFX</td><td>Estabilizar con datos de giroscopio</td><td>Gratis, código abierto en GitHub</td><td>Sí, con una función limitada</td></tr>
+<tr><td>MagicAnimate V3</td><td>Animación sin keyframes</td><td>Freemium (presets aprox. US$29.99)</td><td>Sí</td></tr>
+<tr><td>Snap Captions 2</td><td>Subtítulos animados</td><td>Freemium (upgrade Pro aparte)</td><td>Sí</td></tr>
+<tr><td>sh4rk's Audio Visualiser</td><td>Visuales que reaccionan al audio</td><td>Freemium (Full Edition US$31.90)</td><td>Sí</td></tr>
+<tr><td>spektrafilm OFX</td><td>Emulación de película</td><td>Gratis</td><td>No, oficialmente pide Studio</td></tr>
+<tr><td>Speed Ramp Lite</td><td>Rampas de velocidad en un clic</td><td>Gratis</td><td>No, pide Studio</td></tr>
+</tbody>
+</table>
+
+<p>Nota rápida: los precios de las versiones pagas son los que publicó la comparativa de xere.my en 2026 y pueden cambiar. Confírmalos en la página del desarrollador antes de comprar.</p>
+
+<h2>Plugins 100% gratis que funcionan en la versión gratis</h2>
+
+<h3>Reactor</h3>
+
+<p>Reactor no es un solo plugin: es un gestor de paquetes hecho por la comunidad We Suck Less que te da acceso a cientos de herramientas para Fusion. Ahí encuentras macros, utilidades de color, sistemas de partículas, herramientas de tracking y mejoras de interfaz, todo instalable desde un mismo lugar.</p>
+
+<p>Funciona en Resolve gratis y casi todas las listas lo ponen primero. El detalle es que sus herramientas viven en Fusion, así que vas a sacarle más jugo si ya te mueves con nodos. Si nunca has abierto la página de Fusion, empieza con las herramientas más sencillas y ve subiendo.</p>
+
+<h3>Gyroflow OpenFX</h3>
+
+<p>Gyroflow estabiliza video usando los datos de giroscopio del clip. El plugin OpenFX trabaja en Mac, Windows y Linux. Según su documentación oficial, se hizo principalmente para DaVinci Resolve y también se probó en MAGIX Vegas y ASSIMILATE Scratch.</p>
+
+<p>La forma más fácil de instalarlo es desde la misma app de Gyroflow. En el panel <code>Video editor plugins</code>, debajo de <code>Advanced</code>, le das <code>Install</code> al lado de <code>OpenFX</code>. Ese panel sale en Windows y macOS cuando tienes Resolve instalado. Si prefieres hacerlo a mano, estas son las carpetas que indica la <a href="https://docs.gyroflow.xyz/app/video-editor-plugins/davinci-resolve-openfx" rel="noopener" target="_blank">documentación de Gyroflow</a>:</p>
+
+<table>
+<thead>
+<tr><th>Sistema</th><th>Carpeta del plugin</th><th>Aceleración</th></tr>
+</thead>
+<tbody>
+<tr><td>macOS</td><td><code>/Library/OFX/Plugins</code></td><td>Metal</td></tr>
+<tr><td>Windows</td><td><code>C:\Program Files\Common Files\OFX\Plugins</code></td><td>OpenGL, OpenCL y CUDA</td></tr>
+<tr><td>Linux</td><td><code>/usr/OFX/Plugins</code></td><td>OpenGL, OpenCL y CUDA</td></tr>
+</tbody>
+</table>
+
+<p>Lo que cambia entre versiones: el botón <code>Load for current file</code> depende de scripting externo y solo funciona en Resolve Studio. Además, en las preferencias hay que tener <code>External scripting using</code> en <code>Local</code>. En la versión gratis usas <code>Browse</code> para buscar el proyecto <code>.gyroflow</code>, o <code>Last saved project</code> para cargar el último que guardaste en la app. Al final resuelves lo mismo, solo que con un paso más.</p>
+
+<h2>Freemium: gratis, pero con límites</h2>
+
+<p>Estos tienen una versión gratis que funciona en Resolve gratis, pero parte de lo que ves en los demos es de pago. No tienen nada de malo; nada más hay que saber dónde está el límite antes de meterlos en un proyecto con fecha de entrega.</p>
+
+<h3>MagicAnimate V3</h3>
+
+<p>Sirve para animar sin keyframes. La versión gratis te deja animar transformaciones, motion blur, sombras y entradas y salidas con controles de arrastrar y soltar. Funciona sobre videos, imágenes, texto y adjustment clips. El paquete pago (alrededor de US$29.99) añade más de 70 animaciones ya hechas.</p>
+
+<h3>Snap Captions 2</h3>
+
+<p>Es para subtítulos animados, desde estilos limpios hasta el estilo cinético de redes sociales. La versión gratis incluye generación automática, posicionamiento en vivo y agrupación inteligente de palabras, además de una parte de sus más de 50 plantillas. El upgrade Pro desbloquea las plantillas premium.</p>
+
+<h3>sh4rk's Audio Visualiser</h3>
+
+<p>Anima elementos en tiempo real según el audio: sirve para videos musicales, podcasts o cualquier pieza donde el sonido manda. La Free Edition trae más de 70 macros de Fusion, así que pide más conocimiento. La Full Edition (US$31.90) trae 18 visualizadores de arrastrar y soltar en la página Edit.</p>
+
+<h2>Gratis, pero solo funcionan en Studio</h2>
+
+<p>Aquí es donde mucha gente se confunde. Estos plugins no cuestan nada, pero si usas la versión gratis de Resolve no los vas a poder aprovechar.</p>
+
+<ul>
+<li><strong>spektrafilm OFX:</strong> plugin de código abierto que simula todo el proceso fotoquímico de la película, desde la exposición del negativo hasta la copia y el escaneo. Trae 35 perfiles de película y 11 de papel y copia, además de grano y halation que cambian según el formato, difusión y exportación de LUT. Oficialmente necesita Studio; en macOS puede que cargue, pero no cuentes con eso.</li>
+<li><strong>Speed Ramp Lite:</strong> un efecto de Fusion que aplica curvas suaves de entrada y salida a compound clips con un clic. Es gratis, pero requiere Studio. Si usas la versión gratis, el retiming nativo de Resolve hace el trabajo, aunque con más pasos.</li>
+</ul>
+
+<h2>Errores comunes al instalar plugins en Resolve</h2>
+
+<ol>
+<li><strong>Confundir «gratis» con «compatible».</strong> Que un plugin sea gratis no quiere decir que funcione en Resolve gratis. Revisa la tabla de arriba o la página del desarrollador.</li>
+<li><strong>Instalar en la carpeta equivocada en Mac.</strong> Los plugins OFX van en la carpeta <code>/Library</code> raíz del disco, no en la <code>Library</code> de tu usuario (<code>/Users/tu-usuario/Library</code>). Es el error más común cuando un plugin «no aparece».</li>
+<li><strong>Exportar con la vista de control encendida.</strong> En Gyroflow, la opción <code>Stabilization overview</code> aleja la imagen para que veas cómo trabaja la estabilización. Apágala antes de exportar.</li>
+<li><strong>Video horizontal en timeline vertical sin ajustar.</strong> Si la proporción de tu timeline no es igual a la del clip, la documentación de Gyroflow indica cambiar en la configuración del timeline la opción <code>Mismatched resolution</code> a <code>Scale entire image to fit</code>.</li>
+<li><strong>Proyectos que pesan de más.</strong> La opción <code>Embed .gyroflow data in plugin</code> mete los datos del giroscopio dentro del proyecto de Resolve. Es útil para compartirlo, pero el archivo crece. Viene apagada por defecto; actívala solo si vas a pasar el proyecto a otra persona.</li>
+<li><strong>Descubrir el paywall a mitad de proyecto.</strong> Con los freemium, prueba la versión gratis en un clip suelto antes de construir toda la edición alrededor de una plantilla que después resulta ser de pago.</li>
+</ol>
+
+<h2>Cuál instalar según lo que necesitas</h2>
+
+<ul>
+<li><strong>Efectos y composición en Fusion:</strong> Reactor.</li>
+<li><strong>Video con datos de giroscopio:</strong> Gyroflow OpenFX.</li>
+<li><strong>Animar sin keyframes:</strong> MagicAnimate V3, versión gratis.</li>
+<li><strong>Subtítulos para redes:</strong> Snap Captions 2, versión gratis.</li>
+<li><strong>Visuales al ritmo del audio:</strong> sh4rk's Audio Visualiser si ya sabes Fusion.</li>
+<li><strong>Look de película o rampas en un clic:</strong> spektrafilm OFX y Speed Ramp Lite, solo si tienes Studio.</li>
+</ul>
+
+<h2>Conclusión</h2>
+
+<p>Con la versión gratis de DaVinci Resolve y unos cuantos plugins puedes armar un sistema de edición bastante completo sin gastar un centavo. Lo que hay que hacer es revisar la compatibilidad antes de descargar. Instala solo lo que vas a usar, mantén los plugins actualizados y, cuando algo no aparezca, revisa primero la carpeta donde lo pusiste.</p>
