@@ -36,6 +36,9 @@ interface Props {
    * vienen las visitas en Analytics (utm_source); por defecto, el dominio de la página.
    */
   firma?: false | { url?: string; origen?: string };
+  /** Etiqueta del título. En la hoja flotante (presente en todas las páginas) va como `p`
+   *  para que no cuente como título de la página; en /pagar/ sigue siendo `h2`. */
+  encabezado?: 'h2' | 'p';
 }
 
 const {
@@ -48,6 +51,7 @@ const {
   turnstileKey,
   api = '/api/pago/ath/',
   demo = false,
+  encabezado = 'h2',
   firma = {},
 } = Astro.props;
 
@@ -72,7 +76,7 @@ const firmaHref = (() => {
 >
   <header class="pay-head">
     <span class="pay-eyebrow">{demo ? 'Demostración · no se cobra nada' : 'Pagos en línea'}</span>
-    <h2>{titulo}</h2>
+    {encabezado === 'p' ? <p class="pay-t">{titulo}</p> : <h2 class="pay-t">{titulo}</h2>}
     <p>{negocio}</p>
   </header>
 
@@ -542,7 +546,7 @@ const firmaHref = (() => {
     text-transform: uppercase;
     color: var(--pay-accent, var(--gold, #c4a76c));
   }
-  .pay-head h2 {
+  .pay-head .pay-t {
     margin: 0.2rem 0 0;
     font: 400 clamp(1.9rem, 6vw, 2.4rem) / 1.05 var(--pay-serif, var(--serif, Georgia, serif));
     letter-spacing: -0.02em;

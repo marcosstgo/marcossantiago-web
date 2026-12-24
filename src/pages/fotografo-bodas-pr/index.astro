@@ -3,7 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import LandingJs from '../../components/LandingJs.astro';
 import '../../styles/landing.css';
-
+// Preguntas frecuentes: una sola lista para lo que se ve y para lo que lee Google (FAQPage).
+// «a» puede llevar HTML (enlaces); en el JSON-LD va sin etiquetas.
+const faqs = [
+  { q: "¿Cuánto cuesta la fotografía de bodas en Puerto Rico?", a: "Los paquetes de boda comienzan desde $750 e incluyen cobertura completa, galería digital y derechos de impresión. El precio varía según la duración y los servicios adicionales. Contáctame para una cotización personalizada gratis." },
+  { q: "¿Cubres bodas en todo Puerto Rico?", a: "Sí — desde Aibonito hasta San Juan, Ponce, Mayagüez, Rincón, Fajardo y cualquier municipio de la isla. No hay cargo adicional por desplazamiento dentro de PR." },
+  { q: "¿Cuándo recibo mis fotos?", a: "La galería digital se entrega entre 4 y 6 semanas después de tu boda. Recibirás acceso privado a Pixieset con todas las fotos editadas y listas para imprimir." },
+  { q: "¿Ofrecen paquetes de foto y video?", a: "Sí, ofrezco paquetes combinados de fotografía y videografía para bodas. Es una ventaja tener un solo profesional que conoce tu evento de principio a fin. Pregúntame por las opciones." },
+  { q: "¿Con cuánto tiempo de anticipación debo reservar?", a: "Lo ideal es reservar con 3 a 6 meses de anticipación, especialmente para temporada alta (diciembre-enero y meses de verano). Contáctame hoy para verificar disponibilidad en tu fecha." },
+];
+const sinHtml = (s: string) => s.replace(/<[^>]+>/g, '');
 ---
 <Base
   title="Fotógrafo de Bodas en Puerto Rico | Marcos Santiago"
@@ -39,33 +48,7 @@ import '../../styles/landing.css';
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuánto cuesta un fotógrafo de bodas en Puerto Rico?",
-            "acceptedAnswer": { "@type": "Answer", "text": "La cobertura de bodas comienza desde $750, dependiendo de la duración y los servicios incluidos. Contáctame por WhatsApp para una cotización personalizada gratis." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cubres bodas en todo Puerto Rico?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí, cubro bodas en toda la isla — desde Aibonito hasta San Juan, Ponce, Mayagüez, Rincón y cualquier municipio." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuándo recibo mis fotos?",
-            "acceptedAnswer": { "@type": "Answer", "text": "La galería digital se entrega entre 4 y 6 semanas después de tu boda. Incluye selección editada completa con derechos de impresión." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Ofrecen paquetes de foto y video para bodas?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí, ofrezco paquetes combinados de fotografía y videografía para bodas. Escríbeme por WhatsApp para ver las opciones disponibles." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuánto tiempo antes debo reservar?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Lo ideal es reservar con 3 a 6 meses de anticipación, especialmente para temporada alta (diciembre–enero y verano). Contáctame para verificar disponibilidad." }
-          }
-        ]
+        "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": sinHtml(f.a) } }))
       }
     ]
   })} />
@@ -241,26 +224,12 @@ import '../../styles/landing.css';
         <p class="section-label">Preguntas frecuentes</p>
         <h2 class="section-title">Lo que me preguntan <span class="accent">sobre bodas</span></h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>¿Cuánto cuesta la fotografía de bodas en Puerto Rico?</summary>
-            <p>Los paquetes de boda comienzan desde $750 e incluyen cobertura completa, galería digital y derechos de impresión. El precio varía según la duración y los servicios adicionales. Contáctame para una cotización personalizada gratis.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Cubres bodas en todo Puerto Rico?</summary>
-            <p>Sí — desde Aibonito hasta San Juan, Ponce, Mayagüez, Rincón, Fajardo y cualquier municipio de la isla. No hay cargo adicional por desplazamiento dentro de PR.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Cuándo recibo mis fotos?</summary>
-            <p>La galería digital se entrega entre 4 y 6 semanas después de tu boda. Recibirás acceso privado a Pixieset con todas las fotos editadas y listas para imprimir.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Ofrecen paquetes de foto y video?</summary>
-            <p>Sí, ofrezco paquetes combinados de fotografía y videografía para bodas. Es una ventaja tener un solo profesional que conoce tu evento de principio a fin. Pregúntame por las opciones.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Con cuánto tiempo de anticipación debo reservar?</summary>
-            <p>Lo ideal es reservar con 3 a 6 meses de anticipación, especialmente para temporada alta (diciembre-enero y meses de verano). Contáctame hoy para verificar disponibilidad en tu fecha.</p>
-          </details>
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p set:html={f.a} />
+            </details>
+          ))}
         </div>
         <div class="faq-cta">
           <p class="lp-cierre-t">¿Otra <span class="accent">pregunta?</span></p>

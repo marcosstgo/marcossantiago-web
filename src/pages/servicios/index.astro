@@ -7,6 +7,11 @@ import { categories } from '../../data/servicios';
 import faq from '../../data/faq.json';
 import { wa } from '../../data/site';
 import { Image } from 'astro:assets';
+// Nombres que se repiten entre categorías (p. ej. «Quinceañeros» en foto y en video):
+// el cotizador los guarda por nombre, así que a esos se les añade la categoría.
+const nombres = categories.flatMap((c) => c.services.map((s) => s.name));
+const repetidos = new Set(nombres.filter((n, i) => nombres.indexOf(n) !== i));
+const clave = (c: { label: string }, s: { name: string }) => (repetidos.has(s.name) ? `${s.name} — ${c.label.toLowerCase()}` : s.name);
 // Ilustraciones (scripts/ilustraciones.py + src/data/ilustraciones-servicios.json): <categoría> y <categoría>--<servicio>
 const ilus = import.meta.glob<{ default: ImageMetadata }>('../../assets/servicios/*.jpg', { eager: true });
 const slug = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -66,7 +71,7 @@ const cats = orden.map(id => categories.find(c => c.id === id)!);
               <div class="s-t"><h3>{s.name}</h3><p class="s-p">{s.price}</p></div>
               <p class="s-d">{s.desc}</p>
               <p class="s-i">{s.includes.join(' · ')}</p>
-              <a class="s-a" href={wa(s.wa)} target="_blank" rel="noopener" data-track={`servicio-${c.id}`} data-n={s.name} data-p={s.price} role="button" aria-pressed="false"><span class="s-m">+</span> <span class="s-l">Agregar a mi cotización</span></a>
+              <a class="s-a" href={wa(s.wa)} target="_blank" rel="noopener" data-track={`servicio-${c.id}`} data-n={clave(c, s)} data-p={s.price} role="button" aria-pressed="false"><span class="s-m">+</span> <span class="s-l">Agregar a mi cotización</span></a>
               </div>
             </li>
           ))}

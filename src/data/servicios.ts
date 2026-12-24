@@ -33,7 +33,7 @@ export const categories = [
       {
         name: 'Corporativo & Marca',
         desc: 'Headshots, eventos corporativos, productos y contenido para redes sociales que eleva tu marca.',
-        includes: ['Retratos profesionales', 'Fotografía de producto', 'Licencia comercial', 'Entrega express'],
+        includes: ['Retratos profesionales', 'Fotografía de producto', 'Licencia comercial', 'Entrega exprés'],
         price: 'Por cotización',
         wa: 'Hola, me interesa cotizar fotografía corporativa.',
       },
@@ -64,7 +64,7 @@ export const categories = [
       {
         name: 'Quinceañeros',
         desc: 'Capturamos cada momento del día en un video cinematográfico que se convierte en un tesoro familiar.',
-        includes: ['Film completo', 'Highlights para RRSS', 'Cobertura del evento', 'Música licenciada'],
+        includes: ['Film completo', 'Highlights para redes sociales', 'Cobertura del evento', 'Música licenciada'],
         price: 'Desde $800',
         wa: 'Hola, me interesa cotizar video para un quinceañero.',
       },
@@ -78,14 +78,14 @@ export const categories = [
       {
         name: 'Corporativo & Marca',
         desc: 'Videos institucionales, testimoniales, demos de producto y campañas publicitarias para tu negocio.',
-        includes: ['Guión y dirección', 'Múltiples tomas', 'Post-producción completa', 'Licencia comercial'],
+        includes: ['Guion y dirección', 'Múltiples tomas', 'Posproducción completa', 'Licencia comercial'],
         price: 'Desde $1,000',
         wa: 'Hola, me interesa cotizar video corporativo.',
       },
       {
         name: 'Documental',
         desc: 'Proyectos documentales de largo aliento — cultura, comunidad, arte. Contamos historias que importan.',
-        includes: ['Pre-producción incluida', 'Producción multicámara', 'Post-producción completa', 'Color grading'],
+        includes: ['Preproducción incluida', 'Producción multicámara', 'Posproducción completa', 'Color grading'],
         price: 'Desde $2,500',
         wa: 'Hola, me interesa cotizar un documental.',
       },
@@ -109,7 +109,7 @@ export const categories = [
       {
         name: 'Diseño Digital',
         desc: 'Posts para redes sociales, stories, banners, presentaciones y assets digitales con consistencia de marca.',
-        includes: ['Templates editables', 'Formatos para RRSS', 'Entrega en PNG/PDF/SVG', 'Revisiones incluidas'],
+        includes: ['Templates editables', 'Formatos para redes sociales', 'Entrega en PNG/PDF/SVG', 'Revisiones incluidas'],
         price: 'Desde $50 por pieza',
         wa: 'Hola, me interesa cotizar diseño digital para redes sociales.',
       },

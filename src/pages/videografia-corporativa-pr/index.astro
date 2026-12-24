@@ -3,6 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import LandingJs from '../../components/LandingJs.astro';
 import '../../styles/landing.css';
+// Preguntas frecuentes: una sola lista para lo que se ve y para lo que lee Google (FAQPage).
+// «a» puede llevar HTML (enlaces); en el JSON-LD va sin etiquetas.
+const faqs = [
+  { q: "¿Cuánto cuesta un video corporativo en Puerto Rico?", a: "Los videos corporativos completos comienzan desde $1,000 e incluyen guion, producción y posproducción. Los reels para redes sociales comienzan desde $175 por video. El precio final depende de la duración, número de locaciones y complejidad. Contáctame para cotización exacta." },
+  { q: "¿Qué tipos de video producen?", a: "Produzco videos institucionales (quiénes somos), testimoniales de clientes, demos de producto, reels para Instagram y TikTok, videos de lanzamiento, campañas publicitarias para Google/Meta Ads, y más. Si lo necesitas, lo hacemos." },
+  { q: "¿Necesito tener un guion listo?", a: "No. El guion y la dirección están incluidos en los paquetes. Si ya tienes un concepto o guion, perfecto — lo trabajamos juntos. Si partes de cero, te ayudo a definir el mensaje y el formato." },
+  { q: "¿Cuánto tiempo tarda la entrega?", a: "Los reels se entregan en 48-72 horas. Los videos corporativos completos entre 1 y 3 semanas según complejidad. Si tienes fecha límite (evento, campaña, lanzamiento), coordínalo conmigo al cotizar." },
+  { q: "¿Los videos incluyen derechos para uso comercial?", a: "Sí. Todos los videos corporativos incluyen licencia comercial completa — puedes usarlos en tu sitio web, redes sociales, anuncios pagados y cualquier material de marketing." },
+];
+const sinHtml = (s: string) => s.replace(/<[^>]+>/g, '');
 ---
 <Base
   title="Videografía Corporativa en Puerto Rico | Marcos Santiago"
@@ -39,33 +49,7 @@ import '../../styles/landing.css';
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuánto cuesta un video corporativo en Puerto Rico?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Los videos corporativos comienzan desde $1,000 para producción completa. Los reels para redes sociales comienzan desde $175 por video. El precio varía según duración, locaciones y complejidad. Contáctame para cotización personalizada." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué tipos de video corporativo producen?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Produzco videos institucionales, testimoniales de clientes, demos de producto, videos de lanzamiento, reels para Instagram y TikTok, y campañas publicitarias para negocios en Puerto Rico." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Incluye el guión y la dirección?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los paquetes corporativos incluyen guión, dirección en set, post-producción completa y color grading. Si ya tienes guión, lo adaptamos al formato video." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cubren todo Puerto Rico?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí, produzco video corporativo en toda la isla — San Juan, Ponce, Mayagüez, Bayamón, Carolina y cualquier municipio. No hay cargo adicional de desplazamiento dentro de PR." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuánto tiempo tarda la entrega?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Los reels se entregan en 48-72 horas. Los videos corporativos completos entre 1 y 3 semanas, dependiendo de la complejidad de post-producción. Podemos coordinar plazos según tus necesidades." }
-          }
-        ]
+        "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": sinHtml(f.a) } }))
       }
     ]
   })} />
@@ -159,7 +143,7 @@ import '../../styles/landing.css';
           <div class="service-card" data-elige>
             <i class="fa-solid fa-bullhorn service-icon"></i>
             <h3>Campaña Publicitaria</h3>
-            <p>Video ad completo: guión, producción y 3 cortes para A/B testing en Google Ads, Meta y YouTube.</p>
+            <p>Video ad completo: guion, producción y 3 cortes para A/B testing en Google Ads, Meta y YouTube.</p>
             <span class="service-price">Desde $1,500</span>
           </div>
           <div class="service-card service-card-cta">
@@ -175,11 +159,11 @@ import '../../styles/landing.css';
         <!-- Lo que incluye todo paquete -->
         <div class="includes-strip">
           <span class="includes-label">Todo paquete incluye:</span>
-          <span><i class="fa-solid fa-check"></i> Guión y dirección</span>
-          <span><i class="fa-solid fa-check"></i> Post-producción completa</span>
+          <span><i class="fa-solid fa-check"></i> Guion y dirección</span>
+          <span><i class="fa-solid fa-check"></i> Posproducción completa</span>
           <span><i class="fa-solid fa-check"></i> Color grading</span>
           <span><i class="fa-solid fa-check"></i> Licencia comercial</span>
-          <span><i class="fa-solid fa-check"></i> Formatos para web y RRSS</span>
+          <span><i class="fa-solid fa-check"></i> Formatos para web y redes sociales</span>
         </div>
       </div>
     </section>
@@ -280,26 +264,12 @@ import '../../styles/landing.css';
         <p class="section-label">Preguntas frecuentes</p>
         <h2 class="section-title">Lo que me preguntan <span class="accent">sobre video corporativo</span></h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>¿Cuánto cuesta un video corporativo en Puerto Rico?</summary>
-            <p>Los videos corporativos completos comienzan desde $1,000 e incluyen guión, producción y post-producción. Los reels para redes sociales comienzan desde $175 por video. El precio final depende de la duración, número de locaciones y complejidad. Contáctame para cotización exacta.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Qué tipos de video producen?</summary>
-            <p>Produzco videos institucionales (quiénes somos), testimoniales de clientes, demos de producto, reels para Instagram y TikTok, videos de lanzamiento, campañas publicitarias para Google/Meta Ads, y más. Si lo necesitas, lo hacemos.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Necesito tener un guión listo?</summary>
-            <p>No. El guión y la dirección están incluidos en los paquetes. Si ya tienes un concepto o guión, perfecto — lo trabajamos juntos. Si partes de cero, te ayudo a definir el mensaje y el formato.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Cuánto tiempo tarda la entrega?</summary>
-            <p>Los reels se entregan en 48-72 horas. Los videos corporativos completos entre 1 y 3 semanas según complejidad. Si tienes fecha límite (evento, campaña, lanzamiento), coordínalo conmigo al cotizar.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Los videos incluyen derechos para uso comercial?</summary>
-            <p>Sí. Todos los videos corporativos incluyen licencia comercial completa — puedes usarlos en tu sitio web, redes sociales, anuncios pagados y cualquier material de marketing.</p>
-          </details>
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p set:html={f.a} />
+            </details>
+          ))}
         </div>
         <div class="faq-cta">
           <p class="lp-cierre-t">¿Otra <span class="accent">pregunta?</span></p>

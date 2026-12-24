@@ -54,11 +54,29 @@
     // Formulario: arma el mensaje y abre WhatsApp
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
+      // El nombre es obligatorio (lleva asterisco): sin él no se abre WhatsApp
+      var campoNombre = form.querySelector('[name=nombre]');
+      if (campoNombre && !campoNombre.value.trim()) {
+        error.textContent = 'Escribe tu nombre para saber con quién hablo.';
+        error.hidden = false; success.hidden = true;
+        campoNombre.setAttribute('aria-invalid', 'true');
+        campoNombre.focus();
+        return;
+      }
+      if (campoNombre) campoNombre.removeAttribute('aria-invalid');
       var d = Object.fromEntries(new FormData(form));
       var extra = Object.entries(d).filter(function (kv) { return ['nombre', 'contacto', 'servicio', 'mensaje'].indexOf(kv[0]) < 0 && String(kv[1]).trim(); })
         .map(function (kv) { return kv[0].charAt(0).toUpperCase() + kv[0].slice(1) + ': ' + String(kv[1]).trim() + '.'; });
       var t = ['Hola Marcos' + (d.nombre ? ', soy ' + d.nombre : '') + '.', d.servicio && 'Me interesa: ' + d.servicio + '.'].concat(extra, [d.mensaje]).filter(Boolean).join(' ');
-      window.open('https://wa.me/17872439670?text=' + encodeURIComponent(t), '_blank');
+      var url = 'https://wa.me/17872439670?text=' + encodeURIComponent(t);
+      var w = window.open(url, '_blank');
+      if (!w) {
+        // El navegador bloqueó la ventana: no se borra lo escrito y se da el enlace
+        error.innerHTML = 'Tu navegador no abrió WhatsApp. <a target="_blank" rel="noopener">Ábrelo aquí</a> y tu mensaje va listo.';
+        error.querySelector('a').href = url;
+        error.hidden = false; success.hidden = true;
+        return;
+      }
       form.reset();
       limpiar();
       success.hidden = false;
@@ -66,14 +84,14 @@
       if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { event_category: 'contacto', event_label: 'landing-form', page_path: location.pathname });
     });
 
-    // Barra fija en el celular al bajar
+    // Barra fija al bajar: la clase «ver» solo la enseña el CSS en pantallas de celular (≤ 768 px)
     var bar = document.getElementById('stickyBar');
     if (bar) {
       bar.setAttribute('aria-hidden', 'false');
       var shown = false;
       addEventListener('scroll', function () {
         var past = scrollY > 300;
-        if (past !== shown) { shown = past; bar.style.display = past ? 'flex' : 'none'; }
+        if (past !== shown) { shown = past; bar.classList.toggle('ver', past); }
       }, { passive: true });
     }
 

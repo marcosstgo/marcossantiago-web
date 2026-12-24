@@ -268,7 +268,7 @@ select.lead-field { appearance: none; background-image: linear-gradient(45deg, t
   .meet-photo { max-width: 340px; margin-inline: auto 30px }
 }
 @media (max-width: 768px) {
-  .sticky-bar { display: flex }
+  .sticky-bar.ver { display: flex }
   main.lp { padding-bottom: 76px }
   .ppc-logo { font-size: 1rem }
 }

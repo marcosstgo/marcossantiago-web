@@ -3,6 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import LandingJs from '../../components/LandingJs.astro';
 import '../../styles/landing.css';
+// Preguntas frecuentes: una sola lista para lo que se ve y para lo que lee Google (FAQPage).
+// «a» puede llevar HTML (enlaces); en el JSON-LD va sin etiquetas.
+const faqs = [
+  { q: "¿Cuánto cuesta un logo o una identidad de marca?", a: "El diseño comienza desde $50 para piezas individuales. Un paquete completo de branding (logo, paleta, tipografía y guía de marca) se cotiza según el alcance de tu proyecto. Escríbeme para una cotización gratis y personalizada." },
+  { q: "¿Qué incluye un paquete de branding?", a: "Logo principal con sus variantes, paleta de colores, tipografía de marca y una guía de estilo en PDF. Todo lo que necesitas para que tu marca se vea consistente en redes, imprenta y web." },
+  { q: "¿Entregas los archivos editables?", a: "Sí. Recibes los archivos vectoriales (SVG, PDF, AI) para imprenta y web, además de PNG en alta resolución para redes sociales. Los archivos son tuyos." },
+  { q: "¿Diseñas contenido para redes sociales?", a: "Sí — posts, stories, banners, portadas y plantillas reutilizables con la identidad de tu marca, para Instagram, Facebook y demás plataformas." },
+  { q: "¿Trabajas con negocios fuera de Aibonito?", a: "Sí. El diseño se trabaja de forma remota, así que atiendo clientes de todo Puerto Rico y fuera de la isla sin ningún problema." },
+];
+const sinHtml = (s: string) => s.replace(/<[^>]+>/g, '');
 ---
 <Base
   title="Diseño Gráfico y Branding en Puerto Rico | Marcos Santiago"
@@ -39,33 +49,7 @@ import '../../styles/landing.css';
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuánto cuesta un logo o una identidad de marca en Puerto Rico?",
-            "acceptedAnswer": { "@type": "Answer", "text": "El diseño gráfico comienza desde $50 para piezas individuales. Un paquete completo de branding (logo, paleta, tipografía y guía de marca) se cotiza según el alcance. Escríbeme por WhatsApp para una cotización gratis." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué incluye un paquete de branding?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Un paquete de identidad incluye logo principal con variantes, paleta de colores, tipografía de marca y una guía de estilo en PDF para que tu marca se vea consistente en todo." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Entregas los archivos editables?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Recibes los archivos en los formatos que necesites — vectoriales para imprenta y web (SVG, PDF), además de PNG en alta resolución para redes sociales." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Diseñas contenido para redes sociales?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Diseño posts, stories, banners, portadas y plantillas con consistencia de marca para Instagram, Facebook y demás plataformas." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Trabajas con negocios fuera de Aibonito?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. El diseño se trabaja de forma remota, así que atiendo clientes de todo Puerto Rico y fuera de la isla sin problema." }
-          }
-        ]
+        "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": sinHtml(f.a) } }))
       }
     ]
   })} />
@@ -226,26 +210,12 @@ import '../../styles/landing.css';
         <p class="section-label">Preguntas frecuentes</p>
         <h2 class="section-title">Lo que me preguntan <span class="accent">sobre diseño</span></h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>¿Cuánto cuesta un logo o una identidad de marca?</summary>
-            <p>El diseño comienza desde $50 para piezas individuales. Un paquete completo de branding (logo, paleta, tipografía y guía de marca) se cotiza según el alcance de tu proyecto. Escríbeme para una cotización gratis y personalizada.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Qué incluye un paquete de branding?</summary>
-            <p>Logo principal con sus variantes, paleta de colores, tipografía de marca y una guía de estilo en PDF. Todo lo que necesitas para que tu marca se vea consistente en redes, imprenta y web.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Entregas los archivos editables?</summary>
-            <p>Sí. Recibes los archivos vectoriales (SVG, PDF, AI) para imprenta y web, además de PNG en alta resolución para redes sociales. Los archivos son tuyos.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Diseñas contenido para redes sociales?</summary>
-            <p>Sí — posts, stories, banners, portadas y plantillas reutilizables con la identidad de tu marca, para Instagram, Facebook y demás plataformas.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Trabajas con negocios fuera de Aibonito?</summary>
-            <p>Sí. El diseño se trabaja de forma remota, así que atiendo clientes de todo Puerto Rico y fuera de la isla sin ningún problema.</p>
-          </details>
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p set:html={f.a} />
+            </details>
+          ))}
         </div>
         <div class="faq-cta">
           <p class="lp-cierre-t">¿Otra <span class="accent">pregunta?</span></p>

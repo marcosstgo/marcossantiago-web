@@ -3,6 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import LandingJs from '../../components/LandingJs.astro';
 import '../../styles/landing.css';
+// Preguntas frecuentes: una sola lista para lo que se ve y para lo que lee Google (FAQPage).
+// «a» puede llevar HTML (enlaces); en el JSON-LD va sin etiquetas.
+const faqs = [
+  { q: "¿Qué es exactamente el 360 Video Booth?", a: "El Air-39 Automatic 360 Pro es una plataforma giratoria motorizada. Tus invitados se paran sobre la plataforma, el brazo con la cámara gira 360° automáticamente, y en segundos tienen un clip cinematográfico con efectos y slow motion. Se comparte por QR al instante." },
+  { q: "¿Cuánto cuesta el 360 Booth en Puerto Rico?", a: "Los paquetes comienzan desde $350 para eventos de 2 horas (cumpleaños, fiestas privadas) y $499 para bodas con 4 horas de cobertura. Contáctame para cotización según las necesidades de tu evento." },
+  { q: "¿Los invitados necesitan instalar alguna app?", a: "No. Después de cada toma, el clip se procesa en segundos y aparece un código QR en pantalla. El invitado lo escanea con la cámara de su teléfono y el clip se descarga directamente. Sin apps, sin cuentas." },
+  { q: "¿Incluye overlay personalizado?", a: "Sí, todos los paquetes incluyen overlay personalizado — nombre y fecha del evento para bodas y quinceañeros, logo de la empresa para eventos corporativos. Lo diseñamos antes del evento." },
+  { q: "¿Cuánto espacio necesita el equipo?", a: "El Air-39 necesita aproximadamente 3×3 metros de espacio libre. Si tienes dudas sobre el venue, compárteme las dimensiones por WhatsApp y te confirmo si hay espacio suficiente." },
+];
+const sinHtml = (s: string) => s.replace(/<[^>]+>/g, '');
 ---
 <Base
   title="360 Photo Booth en Puerto Rico | Marcos Santiago"
@@ -39,33 +49,7 @@ import '../../styles/landing.css';
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Qué es el 360 Video Booth?",
-            "acceptedAnswer": { "@type": "Answer", "text": "El Air-39 Automatic 360 Pro es una plataforma giratoria que captura clips 360° de tus invitados con efectos, slow motion y overlay personalizado del evento. Los clips se comparten al instante por QR." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuánto cuesta el 360 Booth en Puerto Rico?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Los paquetes comienzan desde $350 para eventos de 2 horas y $499 para bodas (4 horas). Contáctame para cotización personalizada según las necesidades de tu evento." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Para qué tipos de eventos está disponible el 360 Booth?",
-            "acceptedAnswer": { "@type": "Answer", "text": "El 360 Booth está disponible para bodas, quinceañeros, cumpleaños, eventos corporativos, lanzamientos de productos y cualquier tipo de celebración en Puerto Rico." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Los invitados reciben sus clips al instante?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Después de cada toma, el clip se procesa en segundos y se comparte por código QR directamente al teléfono de cada invitado. No necesitan instalar ninguna app." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Incluye overlay personalizado con el nombre del evento?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los clips llevan overlay personalizado con el branding de tu evento — nombres, fecha, logo de empresa o diseño de boda. Incluido en todos los paquetes." }
-          }
-        ]
+        "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": sinHtml(f.a) } }))
       }
     ]
   })} />
@@ -257,26 +241,12 @@ import '../../styles/landing.css';
         <p class="section-label">Preguntas frecuentes</p>
         <h2 class="section-title">Lo que me preguntan <span class="accent">sobre el 360 Booth</span></h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>¿Qué es exactamente el 360 Video Booth?</summary>
-            <p>El Air-39 Automatic 360 Pro es una plataforma giratoria motorizada. Tus invitados se paran sobre la plataforma, el brazo con la cámara gira 360° automáticamente, y en segundos tienen un clip cinematográfico con efectos y slow motion. Se comparte por QR al instante.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Cuánto cuesta el 360 Booth en Puerto Rico?</summary>
-            <p>Los paquetes comienzan desde $350 para eventos de 2 horas (cumpleaños, fiestas privadas) y $499 para bodas con 4 horas de cobertura. Contáctame para cotización según las necesidades de tu evento.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Los invitados necesitan instalar alguna app?</summary>
-            <p>No. Después de cada toma, el clip se procesa en segundos y aparece un código QR en pantalla. El invitado lo escanea con la cámara de su teléfono y el clip se descarga directamente. Sin apps, sin cuentas.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Incluye overlay personalizado?</summary>
-            <p>Sí, todos los paquetes incluyen overlay personalizado — nombre y fecha del evento para bodas y quinceañeros, logo de la empresa para eventos corporativos. Lo diseñamos antes del evento.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Cuánto espacio necesita el equipo?</summary>
-            <p>El Air-39 necesita aproximadamente 3×3 metros de espacio libre. Si tienes dudas sobre el venue, compárteme las dimensiones por WhatsApp y te confirmo si hay espacio suficiente.</p>
-          </details>
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p set:html={f.a} />
+            </details>
+          ))}
         </div>
         <div class="faq-cta">
           <p class="lp-cierre-t">¿Otra <span class="accent">pregunta?</span></p>
