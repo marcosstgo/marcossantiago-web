@@ -1,0 +1,133 @@
+---
+// Política de privacidad de la app Fotito (la piden Google Play y App Store).
+// El texto sale de app-marcos/tienda/privacidad.es.md: si la app cambia lo que recopila, actualizar los dos.
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+---
+<Base
+  title="Política de privacidad de Fotito — Marcos Santiago"
+  description="Qué información usa la app Fotito y qué no: tus fotos y tu ubicación se quedan en tu teléfono."
+>
+  <Nav />
+  <main id="main" class="pg-hero" style="padding-bottom:100px">
+    <div class="container">
+
+      <p class="label pg-eyebrow">Fotito</p>
+      <h1 class="display pg-titulo legal-t"><span class="it">Política de</span> privacidad de Fotito</h1>
+      <p class="section-sub">Fotito es una app de cámara con filtros creada por Marcos Santiago en Aibonito, Puerto Rico. Esta política explica qué información usa la app y qué no. Vigente desde: 11 de diciembre de 2026.</p>
+
+      <div class="terms-body">
+
+        <section class="terms-section">
+          <h2>En resumen</h2>
+          <ul>
+            <li>Tus fotos se quedan en tu teléfono. No las recibimos ni las vemos.</li>
+            <li>Tu ubicación no sale de tu teléfono.</li>
+            <li>No hay anuncios, no tienes que crear una cuenta y no vendemos información.</li>
+            <li>Solo si tú lo autorizas, la app nos envía reportes de errores y de uso para arreglar fallas.</li>
+          </ul>
+        </section>
+
+        <section class="terms-section">
+          <h2>Cámara y fotos</h2>
+          <p>Fotito usa la cámara para tomar fotos y guarda el resultado en la galería de tu teléfono. También puedes escoger una foto tuya para ponerle un filtro. Todo se procesa en el teléfono.</p>
+        </section>
+
+        <section class="terms-section">
+          <h2>Ubicación</h2>
+          <p>Solo se usa si activas "Texto por pueblo" y das permiso. La app compara tu ubicación, dentro del teléfono, con un mapa que ya trae incluido, para escribir el nombre de tu pueblo o barrio en la foto. No recibimos ni guardamos tus coordenadas. El nombre del pueblo se guarda solo en tu teléfono. Si prefieres, puedes escribirlo a mano sin dar el permiso.</p>
+        </section>
+
+        <section class="terms-section">
+          <h2>Reportes de errores y uso (opcional)</h2>
+          <p>Si aceptas "¿Nos ayudas a mejorar Fotito?" o lo enciendes en Ajustes, la app nos envía:</p>
+          <ul>
+            <li>errores y cierres inesperados;</li>
+            <li>cómo salió cada foto: tiempos, tamaño, filtro y opciones usadas, sin la foto;</li>
+            <li>datos del teléfono: marca, modelo, versión del sistema, cámaras, pantalla y espacio libre;</li>
+            <li>un código al azar de esa instalación, que no dice quién eres.</li>
+          </ul>
+          <p>Nunca incluyen tus fotos, tu ubicación, el pueblo, lo que escribes en el texto, tu nombre ni tu correo. Viajan cifrados a un servidor administrado por nosotros, que no guarda tu dirección IP en estos reportes, y se borran automáticamente en un máximo de 90 días. Solo los usamos para corregir fallas y mejorar la app. No los compartimos con nadie.</p>
+          <p>Puedes apagarlos cuando quieras en Ajustes › Ayúdanos a mejorar. También puedes usar "Enviar diagnóstico" para ver el reporte y compartirlo tú con quien escojas.</p>
+        </section>
+
+        <section class="terms-section">
+          <h2>Actualizaciones</h2>
+          <p>Para bajar mejoras, la app se conecta al servicio de actualizaciones de Expo, que recibe datos técnicos de la conexión, como la versión de la app, el sistema y la dirección IP. Su política está en <a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a>. Si instalas la app desde una tienda, también aplica la política de esa tienda.</p>
+        </section>
+
+        <section class="terms-section">
+          <h2>Menores</h2>
+          <p>Fotito está dirigida a personas de 13 años o más. No recopilamos a sabiendas información de menores de 13.</p>
+        </section>
+
+        <section class="terms-section">
+          <h2>Tus opciones</h2>
+          <p>Puedes quitar los permisos de cámara y ubicación en los ajustes del teléfono. Para pedir que borremos tus reportes antes de tiempo, escríbenos con el código que sale al final de Ajustes. Borrar la app elimina lo que ella guardó en tu teléfono, excepto las fotos de tu galería.</p>
+        </section>
+
+        <section class="terms-section">
+          <h2>Cambios y contacto</h2>
+          <p>Si esta política cambia, publicaremos aquí la versión nueva con su fecha. Preguntas: <a href="mailto:hello@marcossantiago.com">hello@marcossantiago.com</a></p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal-t { font-size: clamp(3.2rem, 9vw, 8rem) }
+  .legal-t .it { color: var(--flame) }
+.terms-body {
+  margin-top: 64px;
+  max-width: 72ch;
+}
+
+.terms-section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+.terms-section:first-child { padding-top: 0 }
+
+.terms-section h2 {
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.terms-section p {
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+.terms-section p:last-child { margin-bottom: 0 }
+.terms-section p strong { color: var(--white) }
+.terms-section p a { color: var(--accent) }
+
+.terms-section ul {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 12px;
+}
+.terms-section ul li {
+  font-size: .93rem;
+  color: var(--muted);
+  line-height: 1.7;
+  padding-left: 16px;
+  position: relative;
+}
+.terms-section ul li::before {
+  content: '—';
+  position: absolute; left: 0;
+  color: var(--dim);
+}
+.terms-section ul li strong { color: var(--white) }
+
+</style>

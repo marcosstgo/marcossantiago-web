@@ -1,0 +1,133 @@
+---
+layout: ../../layouts/BlogPost.astro
+title: "Cómo exportar en DaVinci Resolve para YouTube e Instagram: configuración 2026"
+date: "2026-12-04"
+desc: "Cómo exportar en DaVinci Resolve para YouTube e Instagram: formato, códec, bitrate y audio correctos, más los errores que dañan la calidad (2026)."
+tags: ["DaVinci Resolve", "Video", "Edición"]
+slug: "como-exportar-davinci-resolve-youtube-instagram-2026"
+---
+
+<p>Puedes pasar horas corrigiendo color y que el video llegue a YouTube blando y con bloques. Casi nunca el problema está en la edición: está en la exportación. El bitrate se queda en automático, el frame rate cambia sin que te des cuenta o el rango de render corta el final. Aquí tienes la configuración de la página Deliver de DaVinci Resolve, con los números que publica YouTube y lo que pide Instagram para los Reels.</p>
+
+<blockquote>
+<p><strong>Versión:</strong> esta guía usa DaVinci Resolve 21. Blackmagic anunció la actualización 21.1 en septiembre de 2026 y se <a href="https://www.blackmagicdesign.com/media/release/20260908-03" rel="noopener" target="_blank">descarga gratis</a>. Todo lo que verás aquí (MP4, H.264, AAC) funciona en la versión gratis.</p>
+
+</blockquote>
+
+<h2>1. Antes de exportar: revisa la timeline</h2>
+
+<p>La exportación hereda lo que tenga la timeline. Si la timeline está mal, ningún ajuste de render lo arregla. Revisa dos cosas:</p>
+
+<ol>
+<li><strong>Frame rate:</strong> YouTube pide que el video se codifique y se suba al mismo frame rate con el que se grabó. Los más comunes son 24, 25, 30, 48, 50 y 60 fps. Si grabaste a 30, la timeline va a 30.</li>
+<li><strong>Resolución y orientación:</strong> para YouTube horizontal, 1920 × 1080 o 3840 × 2160. Para un Reel, la timeline tiene que ser vertical (1080 × 1920). Para cambiarla, haz clic derecho sobre la timeline en el Media Pool, ve a <code>Timelines → Timeline Settings</code>, desmarca <code>Use Project Settings</code> y pon la resolución vertical.</li>
+</ol>
+
+<p>Nota rápida: si tu material es entrelazado (por ejemplo, 1080i60), YouTube recomienda desentrelazarlo antes de subirlo. 1080i60 se convierte en 1080p30.</p>
+
+<h2>2. Abre la página Deliver</h2>
+
+<p>La página Deliver está en la barra de páginas de abajo (atajo <code>Shift + 8</code>). A la izquierda está el panel <strong>Render Settings</strong>, con presets arriba: <code>Custom Export</code>, <code>YouTube</code>, <code>Vimeo</code> y otros.</p>
+
+<p>Los presets sirven para salir del paso, pero te esconden el bitrate. Regla práctica: usa <code>Custom Export</code> y configúralo una vez. Después lo guardas como preset propio (paso 6) y no tienes que volver a pensarlo.</p>
+
+<p>Si solo necesitas un archivo rápido para que alguien revise, <code>File → Quick Export</code> te da un render con preset sin entrar a Deliver. Para el archivo final, usa Deliver.</p>
+
+<h2>3. Configuración de video para YouTube</h2>
+
+<p>Lo que YouTube recomienda está en su página de <a href="https://support.google.com/youtube/answer/1722171?hl=en" rel="noopener" target="_blank">ajustes de codificación recomendados</a>: contenedor MP4 con el <em>moov atom</em> al principio del archivo (Fast Start), video H.264 High Profile, escaneo progresivo, bitrate variable y submuestreo de croma 4:2:0. Pasado a Resolve, en la pestaña <strong>Video</strong> de <code>Custom Export</code>:</p>
+
+<table>
+<thead>
+<tr><th>Ajuste en Resolve</th><th>Valor</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Format</code></td><td>MP4</td><td>Es el contenedor que recomienda YouTube</td></tr>
+<tr><td><code>Codec</code></td><td>H.264</td><td>Es el códec que aparece en la recomendación oficial</td></tr>
+<tr><td><code>Resolution</code></td><td>Igual a la timeline</td><td>Subir de escala al exportar no le añade detalle</td></tr>
+<tr><td><code>Frame rate</code></td><td>Igual a la grabación</td><td>Es lo que pide YouTube</td></tr>
+<tr><td><code>Quality</code></td><td><code>Restrict to</code> + valor en Kb/s (tabla abajo)</td><td>Así tú decides el bitrate, no el preset</td></tr>
+<tr><td><code>Encoding Profile</code> (si aparece)</td><td>High</td><td>YouTube recomienda High Profile</td></tr>
+<tr><td><code>Network Optimization</code></td><td>Activado</td><td>Coloca el moov atom al principio del archivo (lo que YouTube llama Fast Start)</td></tr>
+</tbody>
+</table>
+
+<h3>Bitrate recomendado por YouTube (SDR)</h3>
+
+<p>Resolve pide el bitrate en Kb/s, así que aquí está convertido. 1 Mbps = 1,000 Kb/s.</p>
+
+<table>
+<thead>
+<tr><th>Resolución</th><th>24, 25 o 30 fps</th><th>48, 50 o 60 fps</th></tr>
+</thead>
+<tbody>
+<tr><td>720p</td><td>5 Mbps (5,000 Kb/s)</td><td>7.5 Mbps (7,500 Kb/s)</td></tr>
+<tr><td>1080p</td><td>8 Mbps (8,000 Kb/s)</td><td>12 Mbps (12,000 Kb/s)</td></tr>
+<tr><td>1440p</td><td>16 Mbps (16,000 Kb/s)</td><td>24 Mbps (24,000 Kb/s)</td></tr>
+<tr><td>2160p (4K)</td><td>35–45 Mbps (35,000–45,000 Kb/s)</td><td>53–68 Mbps (53,000–68,000 Kb/s)</td></tr>
+</tbody>
+</table>
+
+<p>YouTube aclara que no hace falta ponerle límite al bitrate y que estos números son una referencia. Regla práctica: tómalos como piso, no como techo. YouTube vuelve a comprimir todo lo que subes, así que mientras más limpio llegue el original, mejor sale. En videos con mucho movimiento, agua, confeti o follaje, subir por encima de la tabla hace una diferencia que se nota.</p>
+
+<p>Esos números son para SDR, que es lo que produce la gran mayoría de la gente. La entrega en HDR con Dolby Vision y HDR10+ es una función que Blackmagic lista como parte de <a href="https://www.blackmagicdesign.com/products/davinciresolve/studio" rel="noopener" target="_blank">DaVinci Resolve Studio</a>. En la versión gratis, quédate en H.264 SDR.</p>
+
+<h2>4. Configuración de audio</h2>
+
+<p>En la pestaña <strong>Audio</strong> del mismo panel:</p>
+
+<ul>
+<li><strong>Codec:</strong> AAC. YouTube acepta AAC-LC, Opus o Eclipsa Audio. AAC es la opción segura en MP4.</li>
+<li><strong>Sample rate:</strong> 48 kHz, que es lo que recomienda YouTube y lo estándar en video.</li>
+<li><strong>Canales:</strong> estéreo. Si mezclaste en 5.1, YouTube acepta estéreo + 5.1.</li>
+<li><strong>Data rate:</strong> YouTube recomienda 384 kbps para estéreo. Escoge el valor más alto que te ofrezca el menú, sin pasarte de ese número.</li>
+</ul>
+
+<h2>5. Exportar para Instagram Reels</h2>
+
+<p>El <a href="https://help.instagram.com/1038071743007909/" rel="noopener" target="_blank">centro de ayuda de Instagram</a> dice tres cosas concretas sobre los Reels: aceptan proporciones entre 1.91:1 y 9:16, deberían tener un mínimo de 30 fps y una resolución mínima de 720 píxeles. En la práctica, el formato que todo el mundo usa es 9:16 a 1080 × 1920.</p>
+
+<table>
+<thead>
+<tr><th>Ajuste</th><th>Reel / video vertical</th></tr>
+</thead>
+<tbody>
+<tr><td>Timeline</td><td>1080 × 1920 (9:16)</td></tr>
+<tr><td><code>Format</code> / <code>Codec</code></td><td>MP4 / H.264</td></tr>
+<tr><td><code>Frame rate</code></td><td>30 fps o más (mínimo que indica Instagram)</td></tr>
+<tr><td><code>Quality</code></td><td><code>Restrict to</code>, mismo criterio que 1080p en YouTube</td></tr>
+<tr><td>Audio</td><td>AAC, 48 kHz, estéreo</td></tr>
+</tbody>
+</table>
+
+<p>Ojo con el frame rate: si grabaste a 24 fps, ese valor está por debajo del mínimo de 30 fps que indica Instagram. Decide eso antes de grabar, no al exportar. Y mantén los textos y las caras importantes hacia el centro del cuadro, que es lo que menos se pierde cuando la app recorta la vista previa.</p>
+
+<p>Último detalle, que no tiene que ver con Resolve: en la app de Instagram activa la subida en máxima calidad. En la app en inglés la ruta es <code>Profile → Menu → Your app and media → Media quality → Upload at highest quality</code>. En español los nombres pueden variar un poco.</p>
+
+<h2>6. Rango, nombre, cola y render</h2>
+
+<ol>
+<li>Arriba de la timeline de Deliver, escoge <code>Entire Timeline</code> si vas a exportar todo. Si tienes marcados puntos de entrada y salida, el menú puede estar en <code>In/Out Range</code> y vas a exportar solo ese pedazo.</li>
+<li>En <code>Render</code>, deja <code>Single clip</code>. Con <code>Individual clips</code>, Resolve te saca un archivo por cada clip de la timeline.</li>
+<li>Ponle nombre al archivo y escoge la carpeta en <code>File name</code> y <code>Location</code>.</li>
+<li>Haz clic en <code>Add to Render Queue</code>. Esto todavía no exporta nada: solo pone el trabajo en la cola de la derecha.</li>
+<li>En la cola, haz clic en <code>Render All</code>.</li>
+<li>Para no repetir la configuración, abre el menú de tres puntos del panel Render Settings y escoge <code>Save As New Preset</code>. Hazte uno para YouTube 1080p, otro para 4K y otro para vertical.</li>
+</ol>
+
+<p>Guarda esta página. Con tres presets bien hechos, exportar deja de ser una lotería.</p>
+
+<h2>7. Errores comunes que dañan la calidad</h2>
+
+<ul>
+<li><strong>Dejar el bitrate en automático.</strong> El preset escoge por ti, y no siempre escoge bien para material complicado. Usa <code>Restrict to</code>.</li>
+<li><strong>Cambiar el frame rate en la exportación.</strong> Pasar de 24 a 30 (o al revés) en el render produce saltos. El frame rate se decide en la grabación y en la timeline.</li>
+<li><strong>Olvidar el rango In/Out.</strong> Si el video sale cortado, casi siempre hay puntos de entrada y salida marcados en la timeline.</li>
+<li><strong>Hacer un Reel en una timeline 16:9.</strong> Te salen barras negras o un video pequeño en el centro. Arma una timeline vertical desde el principio.</li>
+<li><strong>Escoger H.265 creyendo que da más calidad en YouTube.</strong> Para SDR, el códec que YouTube recomienda es H.264.</li>
+<li><strong>Darle a Add to Render Queue y nunca a Render All.</strong> El trabajo se queda esperando en la cola y no se exporta nada.</li>
+</ul>
+
+<h2>Conclusión</h2>
+
+<p>Exportar bien en DaVinci Resolve se reduce a pocas cosas: timeline correcta, MP4 con H.264, bitrate escogido por ti, audio AAC a 48 kHz y <code>Network Optimization</code> activado. Para YouTube, usa la tabla oficial como mínimo. Para Instagram, trabaja a 1080 × 1920, 30 fps o más, y activa la subida en máxima calidad en la app. Configúralo una vez, guárdalo como preset y el problema de los videos blandos se acaba.</p>
