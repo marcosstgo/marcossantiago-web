@@ -2,6 +2,17 @@
 
 Cambios notables al sitio. Más reciente primero.
 
+## 2026-12-24 — Modo Director con pantalla flotante y arreglos de la revisión
+
+- Modo Director: pantalla flotante mientras se arma el plan (rama `modo-director`, probada en vivo).
+- Revisión del sitio con Claude, DeepSeek y Codex (informe en `mis-proyectos/proyectos/marcossantiago-revision-24dic.md`). Arreglos:
+  - Cotizador de `/servicios/`: los servicios con el mismo nombre en dos categorías ya no se pisan.
+  - `/privacidad/`: formularios por WhatsApp y Google Analytics declarado.
+  - Landings: barra fija solo en el celular; el nombre obligatorio se exige; si WhatsApp no abre, no se borra lo escrito.
+  - Preguntas frecuentes de las landings: una sola lista (`const faqs`) para lo visible y el FAQPage.
+  - La hoja «Págale a Marcos» ya no mete un h2 en cada página (`encabezado="p"`).
+  - Ortografía: guion, posproducción, preproducción, exprés, redes sociales.
+
 ## 2026-11-04 — Rediseño y Astro 7
 
 - Astro 6 → 7.4.5; fuera `astro-compress` y sus 5 alertas altas (los SVG se optimizaron una vez con svgo).
