@@ -12,6 +12,7 @@ Cambios notables al sitio. Más reciente primero.
   - Preguntas frecuentes de las landings: una sola lista (`const faqs`) para lo visible y el FAQPage.
   - La hoja «Págale a Marcos» ya no mete un h2 en cada página (`encabezado="p"`).
   - Ortografía: guion, posproducción, preproducción, exprés, redes sociales.
+- Datos confirmados por Marcos: fotografía (bodas incluidas) 4–6 semanas, fecha específica se coordina y lo urgente lleva cargo; el 360 siempre lo opera él; Instagram `m4rcos`; identidad desde $500.
 
 ## 2026-11-04 — Rediseño y Astro 7
 
